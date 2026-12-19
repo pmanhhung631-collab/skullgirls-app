@@ -804,11 +804,7 @@ html body #btnAiImport{background:linear-gradient(180deg,#e0344a,#b01f35)!import
 .border-purple-400{border-color:rgb(127 163 232)}
 .border-slate-700{border-color:rgb(40 58 96)}.border-slate-800{border-color:rgb(24 36 66)}
 .border-slate-700\/60{border-color:rgb(40 58 96 / .6)}.border-slate-800\/80{border-color:rgb(24 36 66 / .8)}
-/* Xây đội hình */
-#teamSection .tm-slot{border-color:#3a5288;background:rgba(7,15,34,.65)}
-#teamSection .tm-slot.front{border-color:var(--mag)}
-#teamSection select{background:#10203f;border-color:#3a5288}
-#teamSection .tm-btn{background:#8e2a86}
+.sx-body>*+*{margin-top:.75rem}
 </style>
 <style id="hero-style">
 /* ===== BANNER ĐẦU TRANG ===== */
@@ -972,10 +968,6 @@ html body .wk-grid>button:hover,.wk-tile:hover{border-color:var(--teal)!importan
 .wk-sh-act button{background:linear-gradient(180deg,#d4513e,#962a20)}
 .wk-sub,.wk-lb{color:var(--teal)}
 .cmp-hd:active{background:rgba(134,211,192,.08)}
-#teamSection .tm-slot{border-color:#5b3d49;background:rgba(14,10,17,.65)}
-#teamSection .tm-slot.front{border-color:var(--rust)}
-#teamSection select{background:#1d1219;border-color:#5b3d49}
-#teamSection .tm-btn{background:var(--oxb)}
 html body #modSection .md-chip{background:#1a1119}
 
 /* ===== Hero ===== */
@@ -1228,10 +1220,6 @@ html body .wk-grid>button:hover,.wk-tile:hover{border-color:var(--teal)!importan
 .wk-sh-act button{background:linear-gradient(180deg,#4a86c8,#1f4a7c)}
 .wk-sub,.wk-lb{color:var(--teal)}
 .cmp-hd:active{background:rgba(140,194,242,.08)}
-#teamSection .tm-slot{border-color:#2c4a70;background:rgba(5,9,16,.65)}
-#teamSection .tm-slot.front{border-color:var(--rust)}
-#teamSection select{background:#0d182a;border-color:#2c4a70}
-#teamSection .tm-btn{background:var(--oxb)}
 html body #modSection .md-chip{background:#0a1220}
 /* Hero */
 .sg-hero{border:2px solid rgba(232,241,255,.6);background:#070e19;box-shadow:0 0 0 3px #05080e,6px 8px 0 3px var(--oxb),0 26px 50px rgba(0,0,0,.6)}
@@ -1361,7 +1349,7 @@ html body::after{will-change:auto!important;transform:none!important}
 <p>Chọn nhân vật, bấm vào fighter để xem nội tại và cách counter ngay, không cần cuộn tìm.</p>
 <div class="sg-stats"><b id="sgStChars">👤 18 nhân vật</b><b id="sgStFighters">⚔️ 313 fighter</b></div>
 <div class="sg-cta"><button type="button" class="p" id="sgGoWiki">📖 Wiki nhân vật</button></div>
-<div class="sg-cta sg-cta2"><button type="button" class="s" id="sgGoTeam">🧩 Xây đội hình</button><button type="button" class="s" id="sgGoQuiz">🎮 Đố counter</button></div>
+<div class="sg-cta sg-cta2"><button type="button" class="s" id="sgGoQuiz">🎮 Đố counter</button></div>
 <div class="sg-cta sg-cta2"><button type="button" class="s" id="sgGoMod">🎯 Khắc chế Buff / Debuff</button><button type="button" class="s" id="sgGoCat">🧪 Catalyst</button></div>
 </div>
 </section>
@@ -1380,7 +1368,6 @@ html body::after{will-change:auto!important;transform:none!important}
 (function(){
   var go=function(id){var t=document.getElementById(id);if(!t)return;var h=document.querySelector('header');var y=t.getBoundingClientRect().top+window.scrollY-(h?h.offsetHeight:0)-8;window.scrollTo({top:y,behavior:'smooth'});};
   document.getElementById('sgGoWiki').addEventListener('click',function(){go('wikiSection')});
-  document.getElementById('sgGoTeam').addEventListener('click',function(){go('teamSection')});
   document.getElementById('sgGoQuiz').addEventListener('click',function(){go('quizSection')});
   document.getElementById('sgGoMod').addEventListener('click',function(){go('modSection')});
   function stats(){try{var f=fighters.filter(function(x){return !x.boss});var c={};f.forEach(function(x){c[x.char]=1});
@@ -1392,78 +1379,13 @@ html body::after{will-change:auto!important;transform:none!important}
 </script>
 <!-- Wiki nhân vật (giao diện kiểu wiki, dễ bấm) -->
 <section class="glass rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl border border-purple-500/20 sg-fold" id="wikiSection" style="--wk-top: 59px;">
-<div class="wk-head sg-fh" id="wkHead" role="button" tabindex="0" aria-expanded="true"><h2>📖 Wiki Nhân Vật</h2><small id="wkCount">59/313 fighter · đang lọc</small></div>
+<div class="wk-head sg-fh" id="wkHead" role="button" tabindex="0" aria-expanded="true"><h2>📖 Wiki Nhân Vật</h2><small id="wkCount">18 nhân vật · 313 fighter</small></div>
 <div class="wk-search" id="wkSearchWrap"><input id="wkSearch" type="search" autocomplete="off" placeholder="Tìm nhân vật hoặc fighter…"><button type="button" id="wkClear" aria-label="Xóa tìm kiếm" hidden="">✕</button></div>
 <div class="wk-grid" id="wkHome"></div>
 <div id="wkRes" hidden=""></div>
 <div id="wkChar" hidden=""></div>
 </section>
 
-<!-- Section 1: Tương khắc nguyên tố (gọn) -->
-<section class="glass rounded-2xl p-4 border border-purple-500/20 shadow-xl space-y-3 sg-fold" id="elemSection">
-<div class="flex items-center justify-between gap-2 flex-wrap sg-fh" role="button" tabindex="0" aria-expanded="true">
-<div class="flex items-center gap-2">
-<svg class="lucide lucide-swords w-5 h-5 text-purple-400" data-lucide="swords" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline><line x1="13" x2="19" y1="19" y2="13"></line><line x1="16" x2="20" y1="16" y2="20"></line><line x1="19" x2="21" y1="21" y2="19"></line><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"></polyline><line x1="5" x2="9" y1="14" y2="18"></line><line x1="7" x2="4" y1="17" y2="20"></line><line x1="3" x2="5" y1="19" y2="21"></line></svg>
-<h2 class="text-base font-bold text-slate-100">Tương Khắc Nguyên Tố</h2>
-</div>
-<span class="text-[10px] text-slate-400">Lửa › Gió › Nước › Lửa &nbsp;·&nbsp; Sáng ⇄ Tối</span>
-</div>
-<div class="space-y-1.5">
-<div class="flex items-center gap-2">
-<span class="w-10 shrink-0 text-[11px] font-bold text-purple-300">Bạn</span>
-<div class="grid grid-cols-5 gap-1 flex-1" id="myElemChips"></div>
-</div>
-<div class="flex items-center gap-2">
-<span class="w-10 shrink-0 text-[11px] font-bold text-pink-300">Địch</span>
-<div class="grid grid-cols-5 gap-1 flex-1" id="oppElemChips"></div>
-</div>
-</div>
-<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-3" id="quickResult">
-<div class="flex items-center gap-2.5 min-w-0">
-<div class="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-xl bg-slate-800 border border-slate-700/60" id="resIcon">🔥</div>
-<div class="min-w-0">
-<div class="font-bold text-sm text-slate-200" id="resTitle"><span class="text-red-400">Lửa</span> đánh <span class="text-emerald-400">Gió</span></div>
-<div class="text-[11px] text-slate-400 leading-snug" id="resDesc">Có lợi thế hệ: gây thêm +20% sát thương.</div>
-</div>
-</div>
-<div class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-950 text-emerald-400 border border-emerald-800 tracking-wide shrink-0" id="resBadge">+20% DMG</div>
-</div>
-<details class="rounded-xl bg-slate-900/60 border border-slate-800/80">
-<summary class="cursor-pointer select-none px-3 py-2 text-xs font-semibold text-slate-300 flex items-center justify-between">
-<span>Xem bảng ma trận &amp; nguyên tắc khắc chế</span>
-<span class="text-[10px] text-slate-500">Bấm để mở</span>
-</summary>
-<div class="p-3 pt-1 space-y-3">
-<div class="overflow-x-auto">
-<table class="w-full text-center text-[11px] border-collapse">
-<thead><tr id="matrixHeader"></tr></thead>
-<tbody id="matrixBody"></tbody>
-</table>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]" id="elementTips"></div>
-<p class="text-[10px] text-slate-500">Ngang = Bạn, cột = Địch. Sáng và Tối khắc lẫn nhau (+20% cả hai bên).</p>
-</div>
-</details>
-</section>
-<!-- Xây đội hình: 2 con sau hỗ trợ con trước -->
-<section class="glass rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl sg-fold sg-shut" id="teamSection">
-<style>
-#teamSection .tm-t{font-size:11px;color:#94a3b8;line-height:1.45}
-#teamSection .tm-slot{border:1px solid #475569;border-radius:.75rem;padding:.5rem;background:rgba(2,6,23,.55)}
-#teamSection .tm-slot.front{border-color:#eab308}
-#teamSection .tm-lbl{font-size:10px;font-weight:800;letter-spacing:.04em;color:#cbd5e1;margin-bottom:.3rem}
-#teamSection select{width:100%;padding:.5rem;border-radius:.6rem;border:1px solid #475569;background:#1e293b;color:#f1f5f9;font-size:.85rem;font-weight:700}
-#teamSection .tm-btn{padding:.45rem .8rem;border-radius:.75rem;font-size:.8rem;font-weight:800;border:0;cursor:pointer;color:#fff;background:#7e22ce}
-#teamSection .tm-btn.g{background:#334155}
-#teamSection .tm-chip{display:inline-flex;align-items:center;gap:.3rem;margin:0 .3rem .3rem 0;padding:.15rem .5rem;border-radius:9999px;font-size:11px;font-weight:700;border:1px solid #10b981;background:#064e3b;color:#a7f3d0;cursor:pointer}
-#teamSection .tm-ok{border:1px solid rgba(5,150,105,.6);background:rgba(2,44,34,.35);border-radius:.75rem;padding:.5rem}
-.sx-body>*+*{margin-top:.75rem}
-#teamSection .tm-warn{border:1px solid rgba(180,83,9,.5);background:rgba(69,26,3,.25);border-radius:.75rem;padding:.5rem}
-</style>
-<div class="wk-head sg-fh" role="button" tabindex="0" aria-expanded="false"><h2>🧩 Xây Đội Hình</h2><small class="tm-t" id="tmCount">146/313 tướng có gợi ý · 114 đội hình</small></div><div class="sx-body">
-<p class="tm-t">Chế độ 1 + 2: chọn con đứng trước, hai con đứng sau phải hỗ trợ con trước. Chọn được mọi fighter. Fighter và đội hình đã kiểm chứng theo 16 PDF (Squigly, Annie, Beowulf, Big Band, Black Dahlia, Cerebella, Double, Eliza, Filia, Fukua, Marie, Robo-Fortune, Peacock, Parasoul, Painwheel, Ms. Fortune) hiện ✅ khắc cứng; phần chưa có dữ liệu PDF vẫn chọn được nhưng ghi ⚠ không kiểm chứng, riêng Cerebella, Ms. Fortune và Painwheel: chưa được PDF nhắc thì ẩn, đã được PDF nhắc thì vẫn hiện (mục 📄 Có trong PDF) và không ghi không kiểm chứng. Marie hiện đủ 16 fighter: con chưa có trong PDF vẫn chọn được nhưng ghi ⚠ không kiểm chứng.</p>
-<div id="tmBody"></div>
-</div></section>
 <!-- Đố Counter -->
 <section class="glass rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl sg-fold sg-shut" id="quizSection">
 <style>
@@ -1689,16 +1611,6 @@ __SG_DATA__.fighters.forEach(function(f){if(f&&typeof f.img==='string'&&(f.img i
 
     const fighterElements = [...elements, { id: 'neutral', name: 'Trung lập', color: 'slate', code: '#64748b', icon: '⚪' }];
 
-    const typeAdvantage = {
-      fire: { air: 'advantage', water: 'disadvantage' },
-      water: { fire: 'advantage', air: 'disadvantage' },
-      air: { water: 'advantage', fire: 'disadvantage' },
-      light: { dark: 'advantage' },
-      dark: { light: 'advantage' }
-    };
-
-    let selectedMyElem = 'fire';
-    let selectedOppElem = 'air';
 
     // Danh sách Fighter mở rộng đầy đủ các biến thể Meta
     let fighters = __SG_DATA__.fighters;
@@ -1718,106 +1630,15 @@ __SG_DATA__.fighters.forEach(function(f){if(f&&typeof f.img==='string'&&(f.img i
     // Import AI: xem js/09-ai-import.js
 
     function initUI() {
-      renderChips();
-      renderMatrix();
-      renderTips();
       renderFilterChips();
       renderFighters();
       renderBoard();
-      updateQuickResult();
 
       bindFighterUI();
     }
 
-    function chipHtml(target, el, selected) {
-      return `<button onclick="selectElem('${target}', '${el.id}')" class="py-1.5 px-1 rounded-lg text-[11px] font-bold border transition text-center border-${el.color}-500/70 text-${el.color}-300 hover:bg-slate-800 cursor-pointer ${selected ? 'bg-slate-800 ring-2 ring-purple-500' : 'bg-slate-900/60'}" data-elem="${el.id}">${el.name}</button>`;
-    }
-
-    function renderChips() {
-      document.getElementById('myElemChips').innerHTML = elements.map(el => chipHtml('my', el, selectedMyElem === el.id)).join('');
-      document.getElementById('oppElemChips').innerHTML = elements.map(el => chipHtml('opp', el, selectedOppElem === el.id)).join('');
-    }
-
-    function selectElem(target, elemId) {
-      if (target === 'my') selectedMyElem = elemId;
-      if (target === 'opp') selectedOppElem = elemId;
-      renderChips();
-      updateQuickResult();
-    }
-
-    function updateQuickResult() {
-      const my = elements.find(e => e.id === selectedMyElem);
-      const opp = elements.find(e => e.id === selectedOppElem);
-      const resIcon = document.getElementById('resIcon');
-      const resTitle = document.getElementById('resTitle');
-      const resDesc = document.getElementById('resDesc');
-      const resBadge = document.getElementById('resBadge');
-
-      resIcon.textContent = my.icon;
-
-      if (selectedMyElem === selectedOppElem) {
-        resTitle.innerHTML = `Cùng hệ <span class="text-${my.color}-400">${my.name}</span>`;
-        resDesc.textContent = "Cùng hệ, không bên nào có lợi thế.";
-        resBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700 tracking-wide shrink-0";
-        resBadge.textContent = "TRUNG LẬP";
-        return;
-      }
-
-      const adv = typeAdvantage[selectedMyElem]?.[selectedOppElem];
-      const revAdv = typeAdvantage[selectedOppElem]?.[selectedMyElem];
-
-      if (adv === 'advantage' || (selectedMyElem === 'light' && selectedOppElem === 'dark') || (selectedMyElem === 'dark' && selectedOppElem === 'light')) {
-        resTitle.innerHTML = `<span class="text-${my.color}-400">${my.name}</span> đánh <span class="text-${opp.color}-400">${opp.name}</span>`;
-        resDesc.textContent = `Có lợi thế hệ: gây thêm +20% sát thương.`;
-        resBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-950 text-emerald-400 border border-emerald-800 tracking-wide shrink-0";
-        resBadge.textContent = "+20% DMG";
-      } else if (revAdv === 'advantage') {
-        resTitle.innerHTML = `<span class="text-${my.color}-400">${my.name}</span> bị <span class="text-${opp.color}-400">${opp.name}</span> khắc`;
-        resDesc.textContent = `Bị khắc hệ: sát thương gây ra giảm 20%. Nên đổi fighter.`;
-        resBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-950 text-rose-400 border border-rose-800 tracking-wide shrink-0";
-        resBadge.textContent = "-20% DMG";
-      } else {
-        resTitle.innerHTML = `<span class="text-${my.color}-400">${my.name}</span> và <span class="text-${opp.color}-400">${opp.name}</span>`;
-        resDesc.textContent = "Không có khắc chế trực tiếp giữa hai hệ.";
-        resBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700 tracking-wide shrink-0";
-        resBadge.textContent = "TRUNG LẬP";
-      }
-    }
-
-    function renderMatrix() {
-      const header = document.getElementById('matrixHeader');
-      header.innerHTML = `<th class="p-1 text-slate-500 text-left font-semibold">Bạn \\ Địch</th>` + elements.map(e => `<th class="p-1 text-${e.color}-400 font-bold">${e.name}</th>`).join('');
-
-      const isLD = (a, b) => (a === 'light' || a === 'dark') && (b === 'light' || b === 'dark');
-      const body = document.getElementById('matrixBody');
-      body.innerHTML = elements.map(myEl => {
-        const cells = elements.map(oppEl => {
-          const click = `onclick="selectElem('my','${myEl.id}');selectElem('opp','${oppEl.id}')"`;
-          const base = 'w-full py-1 rounded-md transition hover:scale-105 cursor-pointer';
-          if (myEl.id === oppEl.id) return `<td class="p-0.5"><button ${click} class="${base} bg-slate-900/50 text-slate-500" title="Cùng hệ">·</button></td>`;
-          const isAdv = typeAdvantage[myEl.id]?.[oppEl.id] === 'advantage' || isLD(myEl.id, oppEl.id);
-          const isDis = typeAdvantage[oppEl.id]?.[myEl.id] === 'advantage' && !isLD(myEl.id, oppEl.id);
-          if (isAdv) return `<td class="p-0.5"><button ${click} class="${base} bg-emerald-950/70 text-emerald-400 font-extrabold border border-emerald-800/50" title="${myEl.name} đánh ${oppEl.name}: +20%">+20%</button></td>`;
-          if (isDis) return `<td class="p-0.5"><button ${click} class="${base} bg-rose-950/70 text-rose-400 font-extrabold border border-rose-800/50" title="${myEl.name} đánh ${oppEl.name}: -20%">-20%</button></td>`;
-          return `<td class="p-0.5"><button ${click} class="${base} bg-slate-900/50 text-slate-500" title="Trung lập">·</button></td>`;
-        }).join('');
-        return `<tr class="border-b border-slate-900/50"><td class="p-1 font-bold text-${myEl.color}-400 text-left">${myEl.name}</td>${cells}</tr>`;
-      }).join('');
-    }
-
     // Hệ nào khắc hệ nào (để gợi ý "Dùng hệ X")
     const counterOf = { fire: 'water', water: 'air', air: 'fire', light: 'dark', dark: 'light' };
-
-    function renderTips() {
-      document.getElementById('elementTips').innerHTML = elements.map(e => {
-        const c = elements.find(x => x.id === counterOf[e.id]);
-        return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/70 border border-slate-800">
-          <span class="text-slate-300">Gặp ${e.icon} <strong class="text-${e.color}-400">${e.name}</strong></span>
-          <span class="font-bold text-${c.color}-400">➔ ${c.icon} ${c.name}</span>
-        </div>`;
-      }).join('');
-    }
-
     // Độ khó khắc chế (xếp theo Rift Defense trên wiki, mạnh → yếu). U = wiki không khuyến nghị làm đội phòng thủ
     const defenseOrder = [
       ["Unholy Host", "SS", "Wiki Rift Defense: SS"],
@@ -2580,7 +2401,7 @@ __SG_DATA__.fighters.forEach(function(f){if(f&&typeof f.img==='string'&&(f.img i
       clone.classList.remove('sg-busy'); clone.style.removeProperty('--wkd-h');
       clone.querySelectorAll('.wkd-on').forEach(e => e.classList.remove('wkd-on'));
       clone.querySelector('body') && clone.querySelector('body').classList.remove('wkd-on');
-      ['wkRes','wkHome','ctList','tmBody','fighterList','bossList','myElemChips','oppElemChips','matrixHeader','matrixBody','elementTips','elemChips','roleChips','tierTabs','tierModes','tierBoardBody'].forEach(id => { const e = clone.querySelector('#' + id); if (e) e.textContent = ''; });
+      ['wkRes','wkHome','ctList','fighterList','bossList','elemChips','roleChips','tierTabs','tierModes','tierBoardBody'].forEach(id => { const e = clone.querySelector('#' + id); if (e) e.textContent = ''; });
       const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
       const blob = new Blob([htmlContent], { type: 'text/html' });
       const a = document.createElement('a');
@@ -3287,11 +3108,9 @@ __SG_DATA__.fighters.forEach(function(f){if(f&&typeof f.img==='string'&&(f.img i
 <section class="sgd-group open" id="sgGToc"><button type="button" class="sgd-gh" aria-expanded="true"><span class="l">Mục lục</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"></path></svg></button>
 <div class="sgd-gb"><div class="sgd-in"><ol class="sgd-toc" id="sgToc">
 <li data-t="#wikiSection"><a><i>★</i><span>Wiki nhân vật</span></a></li>
-<li data-t="#elemSection"><a><i>1.</i><span>Tương khắc nguyên tố</span></a></li>
-<li data-t="#teamSection"><a><i>🧩</i><span>Xây đội hình (1 + 2 hỗ trợ)</span></a></li>
-<li data-t="#quizSection"><a><i>2.</i><span>Đố Counter</span></a></li>
-<li data-t="#modSection"><a><i>3.</i><span>Khắc chế theo Modifier</span></a></li>
-<li data-t="#bossSection"><a><i>4.</i><span>Boss</span></a></li>
+<li data-t="#quizSection"><a><i>1.</i><span>Đố Counter</span></a></li>
+<li data-t="#modSection"><a><i>2.</i><span>Khắc chế theo Modifier</span></a></li>
+<li data-t="#bossSection"><a><i>3.</i><span>Boss</span></a></li>
 </ol></div></div></section>
 <section class="sgd-group open" id="sgGFlt" hidden="" style="display:none"><button type="button" class="sgd-gh" aria-expanded="true"><span class="l">Bộ lọc fighter <b class="sgd-badge" id="sgBadge2" hidden="">0</b></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"></path></svg></button>
 <div class="sgd-gb"><div class="sgd-in" id="sgFilterMount"><div class="flex items-center gap-2 sgd-frow">
@@ -3330,203 +3149,6 @@ __SG_DATA__.fighters.forEach(function(f){if(f&&typeof f.img==='string'&&(f.img i
 </div>
 <div class="sgd-foot"><button type="button" class="sgd-clear" id="sgClear">Xóa bộ lọc</button><button type="button" class="sgd-apply" id="sgApply">Xem 313 fighter</button></div>
 </aside>
-<script>
-(function () {
-  const $ = id => document.getElementById(id);
-  const esc = window.SG.esc;
-  const byName = n => fighters.find(f => f.name === n);
-  const uniq = a => [...new Set(a)];
-  // KHẮC CỨNG theo 16 PDF (Squigly, Annie, Beowulf, Big Band, Black Dahlia, Cerebella, Double, Eliza, Filia, Fukua, Marie, Robo-Fortune, Peacock, Parasoul, Painwheel, Ms. Fortune). Cerebella và Marie chỉ hiện những fighter PDF có nêu đội hình/hỗ trợ.
-  // SUP: fighter PDF nêu đích danh là hỗ trợ của lead. TEAMS: "Possible Team Combinations" (f = con trước, b1/b2 = hai con sau, mỗi ô có thể thay bằng fighter khác trong danh sách).
-  const SUP = [
-    { lead: 'Night Terror', back: ['Evergreen Evil'], p: 'Fukua tr.7', t: 'MIASMA của Night Terror dễ có nhưng ngắn; Evergreen Evil giúp MIASMA tồn tại lâu hơn.' },
-    { lead: 'Idol Echo', back: ['Raining Champ', 'Stone Sentinel', 'Mad Malice', 'Seraph Soldier'], p: 'Fukua tr.20', t: 'Combo Fukua thường dưới 10 giây, cần hỗ trợ cấp BUFF liên tục; càng nhiều BUFF Idol Echo càng gây nhiều sát thương.' },
-    { lead: 'Apex Complex', back: ['Martial Outlaw', 'Raining Champ', 'Rhythm Rider'], p: 'Fukua tr.30', t: 'Martial Outlaw cấp HASTE, ARMOR BREAK và HEAVY BLEED; Raining Champ và Rhythm Rider giữ HASTE khi đối thủ dưới 35% máu (Rhythm Rider còn kéo dài BUFF).' },
-    { lead: 'Shadow Puppet', back: ['Surgeon General', 'Sketchy'], p: 'Fukua tr.35', t: 'Kết hợp với hai fighter này giúp Shadow Puppet có IMMUNITY và CURSE "timeless" nhờ SA1 đặt lại thời gian hiệu lực.' },
-    { lead: 'Flower Power', back: ['Surgeon General', 'Angel Maker', 'Evergreen Evil', 'Seraph Soldier', 'Mad Malice', 'Lucky Lure'], p: 'Fukua tr.46-47', t: 'Surgeon General, Angel Maker kiểm soát DEBUFF (SA2 cần không có DEBUFF); Evergreen Evil kéo dài BUFF ngắn của cô; Seraph Soldier, Mad Malice, Lucky Lure bù ATK thấp.' },
-    { lead: 'Vaporwave Vixen', back: ['Evergreen Evil'], p: 'Fukua tr.63', t: 'Evergreen Evil nạp meter theo BUFF của đồng đội, vào sân với BLOCKBUSTER cấp 3 đầy; cùng hệ Gió nên cộng hưởng hệ.' },
-    { lead: "Hell's Belle", back: ['Don Passione', 'Pickle Baller', 'Harlequin', 'Beast King', 'Heartless'], p: 'Fukua tr.51', t: 'DEBUFF ngẫu nhiên của Hell\'s Belle là vĩnh cửu; PDF gợi ý đội: Hell\'s Belle + Don Passione + Pickle Baller, hoặc Hell\'s Belle + Harlequin + Beast King/Heartless.' },
-    { lead: 'Rough Copy', back: ['Martial Outlaw', 'Scare Giver', 'Blue Bomber'], p: 'Fukua tr.93', t: 'PDF gợi ý đội: Rough Copy + Martial Outlaw + Scare Giver hoặc Blue Bomber (HASTE vĩnh viễn nạp BLOCKBUSTER nhanh; Martial Outlaw thêm HEAVY BLEED và ARMOR BREAK).' }
-  ].concat([{"lead": "Snake Bite", "back": ["Starlight Rose"], "p": "Beowulf tr.12", "t": "Snake Bite dễ có BARRIER; Starlight Rose cấp ENRAGE để tăng sát thương."}, {"lead": "Dark Might", "back": ["Dead of Winter"], "p": "Beowulf tr.24", "t": "Dead of Winter có thể tự hồi sinh sau một thời gian."}, {"lead": "Dark Might", "back": ["Purrfect Dark", "Sketchy", "Rhythm Rider", "Unholy Host", "Dark Horse"], "p": "Beowulf tr.24", "t": "Các fighter dễ gây CURSE đi cùng Dark Might."}, {"lead": "Wetwork", "back": ["Pickle Baller"], "p": "Beowulf tr.38", "t": "Pickle Baller cộng hưởng với fighter dùng EVASION (cho PRECISION và HEAVY REGEN khi né)."}, {"lead": "Palace Plunderer", "back": ["Pickle Baller"], "p": "Beowulf tr.38", "t": "Pickle Baller cộng hưởng với fighter dùng EVASION (cho PRECISION và HEAVY REGEN khi né)."}, {"lead": "Snake Bite", "back": ["Pickle Baller"], "p": "Beowulf tr.38", "t": "Pickle Baller cộng hưởng với fighter dùng EVASION (cho PRECISION và HEAVY REGEN khi né)."}, {"lead": "Psycommander", "back": ["Pickle Baller"], "p": "Beowulf tr.38", "t": "Pickle Baller cộng hưởng với fighter dùng EVASION (cho PRECISION và HEAVY REGEN khi né)."}, {"lead": "Rogue Agent", "back": ["Pickle Baller"], "p": "Beowulf tr.38", "t": "Pickle Baller cộng hưởng với fighter dùng EVASION (cho PRECISION và HEAVY REGEN khi né)."}, {"lead": "Underdog", "back": ["Starlight Rose", "Noble Mogul", "Pickle Baller"], "p": "Beowulf tr.55", "t": "Ba fighter này cấp BUFF từ băng ghế dự bị để kích hoạt SA2 của Underdog."}, {"lead": "Number One", "back": ["Rhythm Rider", "Martial Outlaw", "Harlequin"], "p": "Beowulf tr.77", "t": "Cấp HASTE hoặc giảm hồi chiêu đặc biệt cho Number One."}, {"lead": "Fan Favorite", "back": ["Lucky Lure", "Raining Champ"], "p": "Beowulf tr.82", "t": "Hỗ trợ UNFLINCHING chủ động và cấp thêm các BUFF khác."}, {"lead": "Galactic Glamour", "back": ["Sheltered"], "p": "Annie tr.7", "t": "Sheltered cấp cho cả đội thêm 20% tỷ lệ chí mạng."}, {"lead": "Solar Flair", "back": ["Surgeon General", "Sketchy"], "p": "Annie tr.38", "t": "IMMUNITY chặn FATIGUE/STUN để Solar Flair giữ BUFF vĩnh viễn."}, {"lead": "Timeless Hero", "back": ["Surgeon General"], "p": "Annie tr.44", "t": "Surgeon General cấp HEAVY REGEN."}, {"lead": "Triple Threat", "back": ["Surgeon General", "Sketchy"], "p": "Annie tr.50", "t": "Hai fighter này cấp IMMUNITY (INVINCIBLE rất hiếm)."}, {"lead": "Cosmic Rebel", "back": ["Seraph Soldier"], "p": "Annie tr.63", "t": "Seraph Soldier hồi máu để bù sát thương phản ban đầu."}, {"lead": "Reimaged", "back": ["Unholy Host"], "p": "Annie tr.64", "t": "Dùng trong Rift cùng hỗ trợ Unholy Host (burst)."}, {"lead": "Wave Warrior", "back": ["Surgeon General", "Starlight Rose", "Noble Mogul", "Persona Assistant", "Pickle Baller"], "p": "Annie tr.74", "t": "Hỗ trợ BUFF để tăng thêm sát thương khi môi trường ít BUFF."}, {"lead": "Wave Warrior", "back": ["Rose-Tinted"], "p": "Annie tr.74", "t": "Với Rose-Tinted hỗ trợ, cô gần như bất tử trước các đòn yếu."}, {"lead": "Wave Warrior", "back": ["Raining Champ"], "p": "Annie tr.75", "t": "Cấp BUFF dễ dàng nhờ combo kéo dài của Annie."}, {"lead": "Model Leader", "back": ["Heavy Metal", "Megalomaniac", "Reimaged", "Rose-Tinted", "Dark Might"], "p": "Annie tr.82", "t": "Đi cùng hàng thủ bền hoặc fighter ép đánh theo thứ tự, rất khó hạ đội."}, {"lead": "Brass Bandit", "back": ["Surgeon General", "Sketchy", "Rock Star"], "p": "Big Band tr.3", "t": "Surgeon General, Sketchy cấp IMMUNITY; Rock Star cấp BARRIER."}, {"lead": "Dream Band", "back": ["Surgeon General", "Rose-Tinted"], "p": "Big Band tr.7", "t": "Cấp BUFF từ băng ghế dự bị."}, {"lead": "Dream Band", "back": ["Lucky Lure", "Angel Maker", "Mad Malice", "Raining Champ"], "p": "Big Band tr.8", "t": "Bù ATK thấp của Dream Band bằng BUFF."}, {"lead": "One Up", "back": ["Starlight Rose"], "p": "Big Band tr.22", "t": "Thêm REGEN, ENRAGE và xóa DEBUFF nếu dính CURSE."}, {"lead": "Megasonic", "back": ["Evergreen Evil"], "p": "Big Band tr.39", "t": "Evergreen Evil kéo dài thời gian BUFF."}, {"lead": "Megasonic", "back": ["Rerun", "Lucky Lure", "Mad Malice", "Noble Mogul", "Stone Sentinel", "Starlight Rose"], "p": "Big Band tr.39", "t": "Cấp ENRAGE bên ngoài để kích hoạt SA2."}, {"lead": "Bassline", "back": ["Rerun"], "p": "Big Band tr.86", "t": "Rerun giảm hồi chiêu TAG IN để TAG IN nhiều hơn."}, {"lead": "Bassline", "back": ["Icy Hot", "Scrub", "Sketchy"], "p": "Big Band tr.86", "t": "Đội dựa trên TAG IN cho người mới (các fighter Đồng dễ có)."}, {"lead": "Fur Monger", "back": ["Starlight Rose", "Pickle Baller"], "p": "Black Dahlia tr.20", "t": "Hỗ trợ cấp BUFF."}, {"lead": "Martial Outlaw", "back": ["Rough Copy", "Sketchy"], "p": "Black Dahlia tr.48", "t": "Cấp HASTE cho fighter không dùng CHARGE ATTACK đều."}, {"lead": "Psycommander", "back": ["Seraph Soldier", "Starlight Rose", "Palace Plunderer", "Prism Plumage", "Rerun"], "p": "Black Dahlia tr.54", "t": "Cấp ENRAGE để dễ kích hoạt SA2."}, {"lead": "Psycommander", "back": ["Pickle Baller"], "p": "Black Dahlia tr.54", "t": "Tăng sống sót, tiện ích và nạp meter nhờ EVASION."}, {"lead": "Unfazed", "back": ["Rose-Tinted"], "p": "Black Dahlia tr.37", "t": "Rose-Tinted là fighter duy nhất cấp THORNS cho đồng đội."}, {"lead": "Jawbreaker", "back": ["Starlight Rose", "Surgeon General"], "p": "Double tr.23", "t": "Cấp BUFF đều đặn từ băng ghế để tăng sát thương."}, {"lead": "Sea Witch", "back": ["Surgeon General", "Pickle Baller", "Seraph Soldier"], "p": "Double tr.27", "t": "Hỗ trợ hồi phục, cần chơi cẩn thận."}, {"lead": "Chaos Theory", "back": ["Seraph Soldier"], "p": "Double tr.33", "t": "Hồi máu mất do chảy máu và sát thương nhỏ giọt."}, {"lead": "Fly Trap", "back": ["Evergreen Evil"], "p": "Double tr.40", "t": "Cùng hệ Gió, dễ nhận nhiều BUFF (Fly Trap cần Marquee GRUDGE)."}, {"lead": "Dark Lord", "back": ["Harlequin"], "p": "Eliza tr.8", "t": "Harlequin tăng hồi chiêu SPECIAL để bù FATIGUE."}, {"lead": "Mummy Dearest", "back": ["Evergreen Evil"], "p": "Eliza tr.20", "t": "Kéo dài BUFF của Mummy, đồng thời Evergreen nạp meter từ băng ghế."}, {"lead": "Inner Pieces", "back": ["Blue Screen", "Overclocked", "Risky Ginger", "Thrill Shrieker"], "p": "Eliza tr.32", "t": "Có BUFF không hết hạn để Inner Pieces chuyển sang mình khi TAG IN."}, {"lead": "Noble Mogul", "back": ["Rock Star"], "p": "Eliza tr.38", "t": "Cùng nhóm hỗ trợ BARRIER."}, {"lead": "Scarlet Viper", "back": ["Seraph Soldier", "Starlight Rose", "Maid of Honor"], "p": "Eliza tr.74", "t": "Tăng hồi phục để sống sót lâu hơn."}, {"lead": "Decrypted", "back": ["Inner Pieces"], "p": "Eliza tr.84", "t": "Chuyển BUFF Decrypted cướp được sang fighter khác."}, {"lead": "Red Velvet", "back": ["Claw & Order"], "p": "Eliza tr.60", "t": "Claw & Order đặt lại HEX của Red Velvet và gây sát thương lớn."}, {"lead": "Bad Hair Day", "back": ["Graveyard Shift", "Purrfect Dark", "Sketchy"], "p": "Filia tr.2", "t": "CURSE chặn REGEN để BLEED vĩnh viễn."}, {"lead": "Idol Threat", "back": ["Pickle Baller"], "p": "Filia tr.49", "t": "Cấp PRECISION, meter và cách kích hoạt SA1 dễ dàng."}, {"lead": "Curl Scout", "back": ["Rose-Tinted", "Model Leader"], "p": "Filia tr.54", "t": "Cấp BUFF từ băng ghế để nhận hồi máu thụ động."}, {"lead": "Curl Scout", "back": ["Starlight Rose", "Pickle Baller"], "p": "Filia tr.55", "t": "Cấp hiệu ứng tăng sức mạnh."}, {"lead": "Magicurl", "back": ["Evergreen Evil"], "p": "Filia tr.60", "t": "IMMUNITY luôn có sẵn (10 giây mỗi 10 giây khi bị DEBUFF)."}, {"lead": "Scale Tipper", "back": ["Stone Sentinel", "Lucky Lure", "Starlight Rose", "Mad Malice", "Angel Maker"], "p": "Filia tr.64", "t": "Nhóm hỗ trợ mạnh đi cùng Scale Tipper."}, {"lead": "Djinn Frizz", "back": ["Evergreen Evil"], "p": "Filia tr.75", "t": "Tăng 5 giây thời gian BUFF để đổi thành ENRAGE vĩnh viễn."}, {"lead": "Shear Force", "back": ["Surgeon General", "Pickle Baller", "Starlight Rose"], "p": "Filia tr.85", "t": "Cấp BUFF để Shear Force gây thêm sát thương."}, {"lead": "Shear Force", "back": ["Pea Shooter", "Prism Plumage"], "p": "Filia tr.85", "t": "Cho Shear Force nhiều DEBUFF hơn."}]);
-  SUP.push(
-    // ---- PDF Double / Robo-Fortune: hỗ trợ PDF nêu đích danh ----
-    { lead: 'Jawbreaker', back: ['Starlight Rose', 'Surgeon General'], p: 'Double tr.23', t: 'Hai fighter hỗ trợ này cấp BUFF đều đặn khi ngồi dự bị, giúp tăng sát thương cho Jawbreaker (PDF nêu đích danh).' },
-    { lead: 'Sea Witch', back: ['Surgeon General', 'Pickle Baller', 'Seraph Soldier'], p: 'Double tr.27', t: 'Sea Witch ít máu và thiếu hồi phục nên PDF khuyên ghép với các hỗ trợ hồi máu này.' },
-    { lead: 'Chaos Theory', back: ['Seraph Soldier'], p: 'Double tr.33', t: 'Seraph Soldier giúp cô hồi nhanh lượng máu mất do BLEED và sát thương nhỏ giọt (PDF nêu đích danh).' },
-    { lead: 'Evergreen Evil', back: ['Vaporwave Vixen', 'Fly Trap'], p: 'Double tr.40', t: 'Hợp nhất khi hai fighter này mang Marquee GRUDGE vì dễ nhận nhiều BUFF và cùng hệ Gió với cô (PDF nêu đích danh).' },
-    { lead: 'Sundae School', back: ['Bad Hair Day', 'Rusty'], p: 'Double tr.80', t: 'Sundae School kéo dài DEBUFF của đồng đội thêm 3 giây nên hợp với fighter gây BLEED (PDF nêu Bad Hair Day Filia và Rusty Painwheel).' },
-    { lead: 'Buffer Zone', back: ['Rock Star'], p: 'Robo-Fortune tr.27', t: 'Tấn công: Rock Star cho meter khi BARRIER hết hạn nên Buffer Zone liên tục dùng BLOCKBUSTER dạng BEAM (PDF nêu đích danh); nên không nâng cấp kỹ năng để BARRIER chỉ kéo dài 5 giây.' },
-    { lead: 'Buffer Zone', back: ['Buzzkill', 'Fly Trap', 'Vaporwave Vixen', 'Evergreen Evil'], p: 'Robo-Fortune tr.27', t: 'Phòng thủ: các fighter hệ Gió ăn khớp catalyst Into Thin Air, khiến đối thủ khó kết liễu bằng Blockbuster (PDF nêu đích danh).' },
-    { lead: 'Persona Assistant', back: ['Starlight Rose'], p: 'Robo-Fortune tr.37', t: 'Starlight Rose cấp ENRAGE cho SA2 của cô và ăn khớp với BARRIER mà cô hỗ trợ (PDF nêu đích danh).' },
-    { lead: 'Persona Assistant', back: ['Evergreen Evil'], p: 'Robo-Fortune tr.37', t: 'Evergreen Evil kéo dài ENRAGE thêm tối đa 5 giây, cùng các BUFF khác của đội (PDF nêu đích danh).' },
-    { lead: 'Nyanotech', back: ['Rock Star', 'Starlight Rose', 'Stone Sentinel'], p: 'Robo-Fortune tr.73', t: 'Đồng đội cấp BARRIER (Rock Star khi TAG IN, Starlight Rose khi chặn đúng lúc, Stone Sentinel mỗi 10 giây) hợp với nội tại BARRIER của Nyanotech (PDF nêu đích danh).' },
-    { lead: 'Prototype', back: ['Wunderkind'], p: 'Robo-Fortune tr.84', t: 'Wunderkind cho POWER SURGE tự trừ HP kẻ địch, bù điểm yếu của POWER SURGE (PDF nêu đích danh).' },
-    // ---- PDF Parasoul: hỗ trợ PDF nêu đích danh ----
-    {"lead": "Locked In", "back": ["Martial Outlaw"], "p": "Parasoul tr.7", "t": "Martial Outlaw cấp HASTE dễ dàng và thêm ARMOR BREAK, HEAVY BLEED, tăng sát thương cho Locked In."},
-    {"lead": "Locked In", "back": ["Evergreen Evil"], "p": "Parasoul tr.8", "t": "Ghép với Evergreen Evil kéo INVINCIBLE của Locked In từ 1 giây lên 6 giây."},
-    {"lead": "Bombshell", "back": ["Starlight Rose", "Maid of Honor"], "p": "Parasoul tr.13", "t": "Bombshell dễ có nhiều tầng BARRIER nên hợp với hỗ trợ xoay quanh BARRIER như Starlight Rose và Maid of Honor."},
-    {"lead": "Indomitable", "back": ["Evergreen Evil"], "p": "Parasoul tr.34", "t": "Có Evergreen Evil trong đội thì MIASMA tối đa 4 tầng cùng lúc, giúp Indomitable hồi máu."},
-    {"lead": "Hack n' Splash", "back": ["Regally Blonde"], "p": "Parasoul tr.50", "t": "CRIPPLE vĩnh viễn của Regally Blonde cộng hưởng với Hack n' Splash, vốn dựa vào CRIPPLE để gây sát thương theo % bằng đòn chí mạng không đầu."},
-    {"lead": "Freaky Friday", "back": ["Sheltered"], "p": "Parasoul tr.92", "t": "Sheltered tăng Tỷ lệ chí mạng cho cả đội, rất tốt cho biến thể dựa vào đòn chí mạng như Freaky Friday."},
-    {"lead": "Bad Ms Frosty", "back": ["Sheltered"], "p": "Parasoul tr.92", "t": "Sheltered tăng Tỷ lệ chí mạng cho cả đội, rất tốt cho biến thể dựa vào đòn chí mạng như Bad Ms Frosty."}
-  );
-  const TEAMS = [{"f": "Sundae School", "b1": ["Wunderkind"], "b2": ["Terror Byte"], "p": "Double tr.80"}, {"f": "Sundae School", "b1": ["Martial Outlaw"], "b2": ["Don Passione"], "p": "Double tr.80-81"}, {"f": "Pickle Baller", "b1": ["Seraph Soldier"], "b2": ["Indomitable", "Summer Salt", "Risky Ginger"], "p": "Beowulf tr.38"}, {"f": "Pickle Baller", "b1": ["Harlequin"], "b2": ["Psycommander", "Palace Plunderer", "Snake Bite"], "p": "Beowulf tr.38"}, {"f": "Pickle Baller", "b1": ["Wetwork", "Rogue Agent", "Idol Threat", "Windswept"], "b2": [], "p": "Beowulf tr.38"}, {"f": "Pickle Baller", "b1": ["Evergreen Evil"], "b2": ["Locked In", "Poltergust"], "p": "Beowulf tr.38"}, {"f": "Hype Man", "b1": ["Rock Star"], "b2": ["Lapis Luxury"], "p": "Beowulf tr.68"}, {"f": "Hype Man", "b1": ["Fur Monger", "Mummy Dearest", "X-Bot"], "b2": [], "p": "Beowulf tr.68"}, {"f": "Wave Warrior", "b1": ["Pickle Baller"], "b2": ["Raining Champ", "Surgeon General", "Starlight Rose"], "p": "Annie tr.75"}, {"f": "Wave Warrior", "b1": ["Mad Malice"], "b2": ["Rhythm Rider", "Rose-Tinted", "Noble Mogul", "Persona Assistant"], "p": "Annie tr.75"}, {"f": "Rose-Tinted", "b1": ["Dream Band"], "b2": ["G.I. Jazz"], "p": "Big Band tr.8"}, {"f": "Rose-Tinted", "b1": ["Dream Band"], "b2": ["Treble Maker"], "p": "Big Band tr.8"}, {"f": "Megalomaniac", "b1": ["Unholy Host"], "b2": ["Dream Band"], "p": "Big Band tr.8"}, {"f": "Megalomaniac", "b1": ["Biting Cold"], "b2": ["Heavy Metal"], "p": "Big Band tr.14"}, {"f": "Megalomaniac", "b1": ["Heavy Metal"], "b2": ["Immoral Fiber"], "p": "Big Band tr.14"}, {"f": "Rhythm Rider", "b1": ["Martial Outlaw"], "b2": ["Djinn Frizz", "Shadow Puppet", "Fly Trap", "Summer Salt", "Candy Crusher"], "p": "Big Band tr.33"}, {"f": "Rhythm Rider", "b1": ["Lucky Lure"], "b2": ["Dream Demon", "Foot Soldier", "Jawbreaker", "Très Chic", "Star Shine", "Star-Crossed", "Windswept", "Wave Warrior"], "p": "Big Band tr.33"}, {"f": "Rhythm Rider", "b1": ["Sundae School"], "b2": ["Psykid", "Brass Bandit", "Claw & Order", "Scale Tipper"], "p": "Big Band tr.33"}, {"f": "Rhythm Rider", "b1": ["Evergreen Evil"], "b2": ["Danger-Prone", "Number One", "Baba Yaga"], "p": "Big Band tr.33"}, {"f": "Rhythm Rider", "b1": ["Octoplasm"], "b2": ["Big Baddy", "Silent Kill", "No Egrets", "Rage Appropriate", "Biting Cold"], "p": "Big Band tr.33"}, {"f": "Rhythm Rider", "b1": ["Octoplasm"], "b2": ["Corrosive Agent", "Angel Maker", "Nightshade", "Bad Ms Frosty", "Rain Shadow"], "p": "Big Band tr.33"}, {"f": "Megalomaniac", "b1": ["Unholy Host"], "b2": ["G.I. Jazz"], "p": "Big Band tr.45"}, {"f": "Evergreen Evil", "b1": ["Fly Trap"], "b2": ["G.I. Jazz"], "p": "Big Band tr.45"}, {"f": "Maid of Honor", "b1": ["Rose-Tinted"], "b2": ["Treble Maker"], "p": "Big Band tr.66"}, {"f": "Raining Champ", "b1": ["Dream Band"], "b2": ["Treble Maker"], "p": "Big Band tr.66"}, {"f": "Death Wish", "b1": ["Unholy Host"], "b2": ["Resonant Evil"], "p": "Big Band tr.71"}, {"f": "Maid of Honor", "b1": ["Rose-Tinted"], "b2": ["Resonant Evil"], "p": "Big Band tr.71"}, {"f": "Martial Outlaw", "b1": ["Scarlet Viper", "Diva Intervention", "Stand Out", "Don Passione"], "b2": [], "p": "Black Dahlia tr.49"}, {"f": "Martial Outlaw", "b1": ["Number One", "Weekend Warrior", "Snake Bite"], "b2": [], "p": "Black Dahlia tr.49"}, {"f": "Martial Outlaw", "b1": ["Hair Apparent", "Blue Streak", "Apex Complex"], "b2": [], "p": "Black Dahlia tr.49"}, {"f": "Martial Outlaw", "b1": ["Wetwork", "Near Death"], "b2": [], "p": "Black Dahlia tr.49"}, {"f": "Martial Outlaw", "b1": ["Rough Copy"], "b2": ["Scare Giver"], "p": "Black Dahlia tr.49"}, {"f": "Sundae School", "b1": ["Wunderkind"], "b2": ["Terror Byte"], "p": "Double tr.80"}, {"f": "Sundae School", "b1": ["Martial Outlaw"], "b2": ["Don Passione"], "p": "Double tr.80"}, {"f": "Hell's Belle", "b1": ["Don Passione"], "b2": ["Pickle Baller"], "p": "Fukua tr.51"}, {"f": "Hell's Belle", "b1": ["Harlequin"], "b2": ["Beast King", "Heartless"], "p": "Fukua tr.51"}, {"f": "Rough Copy", "b1": ["Martial Outlaw"], "b2": ["Scare Giver", "Blue Bomber"], "p": "Fukua tr.93"}, {"f": "Inner Pieces", "b1": ["Rerun"], "b2": ["Dream Catcher", "Beast King"], "p": "Eliza tr.33"}, {"f": "Inner Pieces", "b1": ["Blitz & Glamour", "Noble Mogul"], "b2": ["Furmidable"], "p": "Eliza tr.33"}, {"f": "Inner Pieces", "b1": ["Rock Star"], "b2": ["Starlight Rose"], "p": "Eliza tr.33"}, {"f": "Inner Pieces", "b1": ["Sketchy"], "b2": ["X-Bot"], "p": "Eliza tr.33"}, {"f": "Inner Pieces", "b1": ["Evergreen Evil"], "b2": ["Indomitable"], "p": "Eliza tr.33"}, {"f": "Noble Mogul", "b1": ["Starlight Rose"], "b2": ["Evergreen Evil", "Poltergust", "Persona Assistant"], "p": "Eliza tr.39"}, {"f": "Noble Mogul", "b1": ["Starlight Rose"], "b2": ["Hex Caliber", "Wave Warrior", "Diva Intervention"], "p": "Eliza tr.39"}, {"f": "Noble Mogul", "b1": ["Noble Mogul"], "b2": ["Noble Mogul", "Starlight Rose"], "p": "Eliza tr.39"}, {"f": "Noble Mogul", "b1": ["Rock Star"], "b2": ["Dream Catcher"], "p": "Eliza tr.39"}, {"f": "Noble Mogul", "b1": ["Maid of Honor"], "b2": [], "p": "Eliza tr.39"}, {"f": "Rock Star", "b1": ["Starlight Rose"], "b2": ["Lapis Luxury", "Inner Pieces", "Buffer Zone", "Ultraviolent", "Mekastar"], "p": "Filia tr.22"}, {"f": "Rock Star", "b1": ["Noble Mogul"], "b2": ["Diva Intervention", "Mummy Dearest", "Dream Catcher", "Gravedigger"], "p": "Filia tr.22"}, {"f": "Rock Star", "b1": ["Rose-Tinted"], "b2": ["Raw Nerv"], "p": "Filia tr.22"}, {"f": "Clue Chaser", "b1": ["Mad Malice"], "b2": ["Love Crafted", "Très Chic", "Hack n' Splash", "Tyrannical", "Cosmic Rebel"], "p": "Filia tr.27"}, {"f": "Clue Chaser", "b1": ["Mad Malice"], "b2": ["Moonstruck", "Freaky Friday", "Danger-Prone", "Purrminator", "Heavy Reign"], "p": "Filia tr.27"}, {"f": "Clue Chaser", "b1": ["Locked In", "Risky Ginger", "No Egrets"], "b2": [], "p": "Filia tr.27"}, {"f": "Clue Chaser", "b1": ["Cosmic Rebel", "Dark Lord"], "b2": [], "p": "Filia tr.27"}, {"f": "Clue Chaser", "b1": ["Seraph Soldier"], "b2": [], "p": "Filia tr.27"}, {"f": "Clue Chaser", "b1": ["No Egrets"], "b2": ["Grand Mother", "Tyrannical", "Parasite Weave", "Nunsense"], "p": "Filia tr.27"}, {"f": "Rose-Tinted", "b1": ["Maid of Honor"], "b2": ["Curl Scout"], "p": "Filia tr.55"}, {"f": "Megalomaniac", "b1": ["Death Wish"], "b2": ["Curl Scout"], "p": "Filia tr.55"}, {"f": "Immoral Fiber", "b1": ["Curl Scout"], "b2": ["G.I. Jazz"], "p": "Filia tr.55"}];
-  // ---- PDF Squigly (16 biến thể): đội hình tự tổng hợp từ nội tại ----
-  SUP.push(...[{"lead": "Glacial Ghoul", "back": ["Rock Star", "Starlight Rose", "Stone Sentinel"], "p": "Squigly tr.2", "t": "SA2 cần luôn có BARRIER; các hỗ trợ này cấp BARRIER (Rock Star khi TAG IN, Starlight Rose khi chặn, Stone Sentinel mỗi 10 giây) (tự tổng hợp từ nội tại)."}, {"lead": "Yellow One", "back": ["Evergreen Evil", "Raining Champ"], "p": "Squigly tr.21", "t": "BLESSING chỉ kéo dài 1–2 giây nên Evergreen Evil kéo dài BUFF, Raining Champ thêm BLESSING giúp đạt 3 stack vĩnh viễn (tự tổng hợp từ nội tại)."}, {"lead": "Thrill Shrieker", "back": ["Starlight Rose", "Evergreen Evil"], "p": "Squigly tr.33", "t": "Starlight Rose cấp ENRAGE, Evergreen Evil kéo dài ENRAGE/BUFF của cô (tự tổng hợp từ nội tại)."}, {"lead": "Mana Flow", "back": ["Martial Outlaw", "Raining Champ"], "p": "Squigly tr.14", "t": "Martial Outlaw cấp HASTE nạp BLOCKBUSTER nhanh để dùng hết DRAGON CHARGE; Raining Champ thêm sát thương (tự tổng hợp từ nội tại)."}, {"lead": "Poltergust", "back": ["Rock Star", "Starlight Rose"], "p": "Squigly tr.45", "t": "SA2 nhận BLOCKBUSTER METER khi BUFF hết hạn; BARRIER của hai fighter này hết hạn liên tục (tự tổng hợp từ nội tại)."}, {"lead": "Plot Twisted", "back": ["Sundae School", "Seraph Soldier"], "p": "Squigly tr.10", "t": "Sundae School kéo dài DEBUFF để sát thương theo DEBUFF cao hơn; Seraph Soldier bù hồi máu cho lượng máu hao do DEBUFF (tự tổng hợp từ nội tại)."}]);
-  TEAMS.push(...[{"f": "Glacial Ghoul", "b1": ["Rock Star", "Starlight Rose"], "b2": ["Stone Sentinel"], "p": "Squigly tr.2"}, {"f": "Yellow One", "b1": ["Evergreen Evil"], "b2": ["Raining Champ", "Seraph Soldier"], "p": "Squigly tr.21"}, {"f": "Thrill Shrieker", "b1": ["Starlight Rose"], "b2": ["Evergreen Evil"], "p": "Squigly tr.33"}, {"f": "Mana Flow", "b1": ["Martial Outlaw"], "b2": ["Raining Champ"], "p": "Squigly tr.14"}, {"f": "Poltergust", "b1": ["Rock Star"], "b2": ["Starlight Rose"], "p": "Squigly tr.45"}, {"f": "Plot Twisted", "b1": ["Sundae School"], "b2": ["Seraph Soldier"], "p": "Squigly tr.10"}]);
-  // ===== Gợi ý đội hình lấy từ phần "Ứng dụng" (mục Đánh giá & build) =====
-  SUP.push(...[{"lead": "Cold Stones", "back": ["Chill Guy", "Seraph Soldier"], "p": "Ứng dụng", "t": "Gánh sát thương đầu game; kẹp thêm Chill Guy và Seraph cho hợp lý."}, {"lead": "Number One", "back": ["Martial Outlaw", "Rhythm Rider", "Raining Champ"], "p": "Ứng dụng", "t": "Cấp HASTE chủ động, không còn phụ thuộc vào Hype mode; buff damage tốt."}, {"lead": "Dragon Brawler", "back": ["Maid of Honor", "Model Leader", "Rose-Tinted", "Starlight Rose"], "p": "Ứng dụng", "t": "Một trong các fighter này giúp loại trừ điểm yếu CURSE/HEX."}, {"lead": "Dragon Brawler", "back": ["Seraph Soldier", "Harlequin"], "p": "Ứng dụng", "t": "Phương án khác khi không có fighter xóa CURSE/HEX: Seraph + Harlequin."}, {"lead": "Pickle Baller", "back": ["Wave Warrior"], "p": "Ứng dụng", "t": "Hợp nhất với Wave Warrior."}, {"lead": "Chill Guy", "back": ["Maid of Honor", "Starlight Rose"], "p": "Ứng dụng", "t": "Thủ làm chủ, kẹp support tăng damage và hồi máu; hai fighter này được khen là rất đẹp."}, {"lead": "Snake Bite", "back": ["Seraph Soldier", "Surgeon General", "Graveyard Shift"], "p": "Ứng dụng", "t": "Nên kẹp support hồi phục cho toàn diện."}, {"lead": "Beast King", "back": ["Seraph Soldier"], "p": "Ứng dụng", "t": "Support gợi ý trong phần Ứng dụng."}, {"lead": "Solar Flair", "back": ["Surgeon General", "Sketchy"], "p": "Ứng dụng", "t": "Đồng đội hỗ trợ được gợi ý; fighter dễ bị ngộp bởi FATIGUE."}, {"lead": "Galactic Glamour", "back": ["Sheltered"], "p": "Ứng dụng", "t": "Sheltered tăng 20% Crit rate cho cả đội, giúp tăng cơ hội GUARD BREAK."}, {"lead": "Ninja Star", "back": ["Final Fang", "Purrfect Dark"], "p": "Ứng dụng", "t": "Đồng đội gây debuff cho đối thủ (ngoài ra còn Double, Beo)."}, {"lead": "Ageless Wonder", "back": ["Starlight Rose"], "p": "Ứng dụng", "t": "Đi kèm Starlight Rose thì kết hợp cực kỳ tốt."}, {"lead": "Wave Warrior", "back": ["Fire Branded"], "p": "Ứng dụng", "t": "Rất hợp đi cùng Fire Branded."}, {"lead": "Wave Warrior", "back": ["Pickle Baller", "Seraph Soldier", "Surgeon General", "Rose-Tinted", "Rhythm Rider"], "p": "Ứng dụng", "t": "Nên kẹp team tạo buff chủ động."}, {"lead": "Timeless Hero", "back": ["Pickle Baller"], "p": "Ứng dụng", "t": "Pickle Baller là đồng đội không thể thiếu."}, {"lead": "Cosmic Rebel", "back": ["Purrfect Dark"], "p": "Ứng dụng", "t": "Kết hợp để tạo DEATH MARK chủ động hơn (ngoài ra còn Black Dahlia)."}, {"lead": "Star Shine", "back": ["Starlight Rose", "Pickle Baller", "Evergreen Evil"], "p": "Ứng dụng", "t": "Đồng đội tốt được gợi ý."}, {"lead": "Fire Branded", "back": ["Seraph Soldier", "Pickle Baller"], "p": "Ứng dụng", "t": "Đồng đội hỗ trợ tốt."}, {"lead": "Psycommander", "back": ["Seraph Soldier", "Starlight Rose", "Palace Plunderer", "Prism Plumage", "Rerun", "Pickle Baller"], "p": "Ứng dụng", "t": "Kết hợp tốt với các fighter này."}, {"lead": "Fur Monger", "back": ["Starlight Rose", "Pickle Baller"], "p": "Ứng dụng", "t": "Đồng đội hỗ trợ tốt."}, {"lead": "Bloodbath", "back": ["Harlequin"], "p": "Ứng dụng", "t": "Kết hợp với Harlequin là rất mạnh."}, {"lead": "Don Passione", "back": ["Hell's Belle", "Purrfect Dark", "Dream Demon", "Raw Nerv"], "p": "Ứng dụng", "t": "Đồng đội gây debuff tốt; nên build theo hướng Critless."}, {"lead": "Hair Apparent", "back": ["Pickle Baller", "Martial Outlaw"], "p": "Ứng dụng", "t": "Team tốt nhất: damage to hơn, chảy máu nhiều hơn, có EVADE bảo vệ."}, {"lead": "Shadow Puppet", "back": ["Unholy Host", "Sketchy"], "p": "Ứng dụng", "t": "Đi chung giúp reset BUFF/DEBUFF, rất hợp."}, {"lead": "Ionic Icon", "back": ["Noble Mogul"], "p": "Ứng dụng", "t": "Best combo cùng Noble Mogul."}, {"lead": "Proton Pulse", "back": ["Wunderkind"], "p": "Ứng dụng", "t": "Kết hợp tốt cùng Wunderkind mới."}, {"lead": "Salty", "back": ["Starlight Rose", "Noble Mogul", "Rock Star", "Persona Assistant", "Mad Malice", "Seraph Soldier", "Angel Maker", "Palace Plunderer", "Oh Mai"], "p": "Ứng dụng", "t": "Chơi ổn khi có Support ENRAGE; gặp fighter chống BLEED là yếu."}, {"lead": "Icy Hot", "back": ["Timeless Hero"], "p": "Ứng dụng", "t": "Kết hợp với Timeless Hero thì ổn, còn lại không khuyến khích."}, {"lead": "Last Hope", "back": ["Megalomaniac"], "p": "Ứng dụng", "t": "Cực khó chịu khi ghép thủ Rift cùng Marie, đặc biệt là Megalomaniac."}, {"lead": "Pyro-Technique", "back": ["Pickle Baller", "Martial Outlaw"], "p": "Ứng dụng", "t": "Ghép cùng support công mạnh là đẹp, cực mạnh."}, {"lead": "Final Fang", "back": ["Surgeon General"], "p": "Ứng dụng", "t": "Sợ HEX/Inverse Polarity nên cầm theo Surgeon General."}, {"lead": "Très Chic", "back": ["Martial Outlaw", "Pickle Baller"], "p": "Ứng dụng", "t": "Martial Outlaw làm địch chảy máu nhiều; thêm Pickle hoặc một support thủ cho an toàn."}, {"lead": "Gang Green", "back": ["Starlight Rose", "Rose-Tinted", "Model Leader", "Maid of Honor"], "p": "Ứng dụng", "t": "Sợ CURSE nên kẹp một trong các fighter này để xóa CURSE và HEX."}, {"lead": "Inner Pieces", "back": ["Angel Maker", "Evergreen Evil"], "p": "Ứng dụng", "t": "Tạo buff ngon, kẹp với hai fighter này để khắc phục thiếu damage."}]);
-  TEAMS.push(...[{"f": "Freedom Fighter", "b1": ["Rhythm Rider"], "b2": ["Octoplasm"], "p": "Ứng dụng"}, {"f": "Chill Guy", "b1": ["Rhythm Rider"], "b2": ["Octoplasm"], "p": "Ứng dụng"}, {"f": "Hair Apparent", "b1": ["Pickle Baller"], "b2": ["Martial Outlaw"], "p": "Ứng dụng"}]);
-  // ---- PDF Peacock (88 trang, 17 biến thể): hỗ trợ và đội hình PDF nêu đích danh ----
-  SUP.push(...[{"lead": "Solid Gold", "back": ["Seraph Soldier", "Raining Champ"], "p": "Peacock tr.22", "t": "Seraph Soldier giúp hồi máu ổn định hơn; Raining Champ tăng thêm sát thương nhờ BLESSING (PDF nêu đích danh)."}, {"lead": "Primal Prodigy", "back": ["Pickle Baller", "Starlight Rose"], "p": "Peacock tr.32", "t": "Hỗ trợ ở hàng dự bị tạo lưới an toàn và duy trì BUFF, giúp Kỹ năng Đặc trưng thứ hai của cô nhanh hơn."}, {"lead": "Ultraviolent", "back": ["Rock Star", "Starlight Rose"], "p": "Peacock tr.41", "t": "BARRIER mở đường ghép với hỗ trợ như Rock Star và Starlight Rose để tăng sát thương, hồi phục và meter."}, {"lead": "Untouchable", "back": ["Evergreen Evil"], "p": "Peacock tr.51", "t": "Evergreen Evil kéo dài BUFF của Untouchable, giúp cô dễ chơi và ít bị phạt khi sai."}, {"lead": "Wildcard", "back": ["Harlequin"], "p": "Peacock tr.63", "t": "Harlequin giảm 35% thời gian hồi chiêu đặc biệt, giúp Wildcard spam đòn đặc biệt (PDF khuyên ghép)."}, {"lead": "Freeze Frame", "back": ["Chill Guy"], "p": "Peacock tr.17", "t": "WITHER có thể chồng nhiều lần nên cô có tiềm năng cao hơn khi ghép với Chill Guy Beowulf."}, {"lead": "Ionic Icon", "back": ["Wunderkind"], "p": "Peacock tr.27", "t": "POWER SURGE của Ionic Icon giúp đồng đội hệ Sáng cộng hưởng với fighter như Wunderkind."}, {"lead": "Rerun", "back": ["Icy Hot", "Scrub", "Bassline"], "p": "Peacock tr.85", "t": "Đội xây quanh TAG IN dễ có cho người mới (PDF nêu Icy Hot, Scrub, Bassline; không liệt Sketchy vì PDF cũng ghi Sketchy khắc trực tiếp Rerun)."}]);
-  TEAMS.push(...[{"f": "Prism Plumage", "b1": ["Furmidable"], "b2": [], "p": "Peacock tr.58"}, {"f": "Prism Plumage", "b1": ["Seraph Soldier", "Pea Shooter"], "b2": ["Deal Breaker"], "p": "Peacock tr.58"}, {"f": "Prism Plumage", "b1": ["Dream Girl"], "b2": ["Rerun", "Idol Echo"], "p": "Peacock tr.58"}, {"f": "Prism Plumage", "b1": ["Inner Pieces"], "b2": ["Sketchy", "Rerun", "Starlight Rose", "Superluminal"], "p": "Peacock tr.58"}, {"f": "Pea Shooter", "b1": ["Harlequin"], "b2": ["Beast King"], "p": "Peacock tr.75"}, {"f": "Pea Shooter", "b1": ["Seraph Soldier", "Prism Plumage"], "b2": ["Deal Breaker"], "p": "Peacock tr.75"}, {"f": "Sketchy", "b1": ["Furmidable"], "b2": [], "p": "Peacock tr.79"}, {"f": "Rerun", "b1": ["Cosmic Rebel"], "b2": ["Unholy Host"], "p": "Peacock tr.85"}, {"f": "Rerun", "b1": ["Prism Plumage"], "b2": ["Dream Girl"], "p": "Peacock tr.85"}, {"f": "Ionic Icon", "b1": ["Dream Catcher", "Proton Pulse", "Dream Demon"], "b2": ["Superluminal"], "p": "Peacock tr.28"}, {"f": "Ionic Icon", "b1": ["Noble Mogul"], "b2": ["Rock Star", "Starlight Rose"], "p": "Peacock tr.28"}, {"f": "Ionic Icon", "b1": ["Dream Catcher"], "b2": ["Rerun"], "p": "Peacock tr.28"}, {"f": "Ionic Icon", "b1": ["Star Shine"], "b2": ["Superluminal"], "p": "Peacock tr.28"}, {"f": "Dream Girl", "b1": ["Ivy League", "Shadow Ops", "Nail Biter", "Bloodbath"], "b2": ["Rerun", "Superluminal"], "p": "Parasoul tr.3"}, {"f": "Dream Girl", "b1": ["Octoplasm", "Deal Breaker", "Scale Tipper", "Tyrannical", "Sawed Apart", "Freaky Friday"], "b2": ["Rhythm Rider", "Lucky Lure"], "p": "Parasoul tr.3"}, {"f": "Dream Girl", "b1": ["Idol Echo"], "b2": ["Prism Plumage"], "p": "Parasoul tr.3"}, {"f": "No Egrets", "b1": ["Clue Chaser", "Sheltered"], "b2": ["Grand Mother", "Parasite Weave", "Tyrannical", "Nunsense"], "p": "Parasoul tr.83"}, {"f": "Sheltered", "b1": ["Heavy Reign", "No Egrets", "Locked In"], "b2": [], "p": "Parasoul tr.93"}, {"f": "Sheltered", "b1": ["Seraph Soldier", "Harlequin"], "b2": ["Cosmic Rebel"], "p": "Parasoul tr.93"}, {"f": "Sheltered", "b1": ["Purrminator"], "b2": [], "p": "Parasoul tr.93"}]);
-  // ---- PDF Painwheel (80 trang, 16 biến thể): hỗ trợ và đội hình PDF nêu đích danh ----
-  SUP.push(...[
-    { lead: 'Masked Menace', back: ['Pickle Baller'], p: 'Painwheel tr.2', t: 'Pickle Baller giúp cô né đòn xuyên qua đối thủ và luôn ở gần để kích hoạt CURSE, QUIETUS (PDF nêu đích danh).' },
-    { lead: 'Masked Menace', back: ['Dark Horse', 'Unholy Host', 'Purrfect Dark'], p: 'Painwheel tr.2', t: 'Có CURSE timeless hoặc kéo dài, chặn đối thủ nhận BUFF để DOOM không bị gỡ (PDF nêu đích danh).' },
-    { lead: 'Masked Menace', back: ['Heartless', 'Phantom Wrangler'], p: 'Painwheel tr.2', t: 'Có QUIETUS kéo dài, bù DEBUFF quá ngắn của cô khi gặp modifier như Super Serum hoặc Time Dilation (PDF nêu đích danh).' },
-    { lead: 'Fly Trap', back: ['Kill Joy', 'Last Hope', 'Bio-Exorcist', 'Death Wish', 'Reimaged'], p: 'Painwheel tr.17', t: 'Đồng đội tự hồi sinh hoặc hồi sinh cả đội làm tăng thêm ATTACK vĩnh viễn từ SA1 của Fly Trap (PDF nêu đích danh).' },
-    { lead: 'Blood Drive', back: ['Graveyard Shift', 'Surgeon General'], p: 'Painwheel tr.68', t: 'Hỗ trợ cho cô REGEN (PDF nêu đích danh). Lưu ý Surgeon General cho IMMUNITY nên cô không bị BLEED, tạm mất cách tăng sát thương trong lúc đó.' },
-    { lead: 'Rage Appropriate', back: ['Surgeon General', 'Fan Favorite'], p: 'Painwheel tr.62', t: 'Hỗ trợ tăng khả năng sống sót khi cô tự nhận sát thương để lấy ENRAGE (PDF nêu đích danh).' },
-    { lead: 'Raw Nerv', back: ['Fan Favorite', 'Raining Champ', 'Rock Star'], p: 'Painwheel tr.51', t: 'Cấp FINAL STAND (hoặc BUFF tương đương) để kích hoạt SA2 của Raw Nerv (PDF nêu đích danh, kèm Valentine Marquee TRAUMA CENTER).' },
-    { lead: 'Firefly', back: ['Phantom Threads', 'Raining Champ'], p: 'Painwheel tr.37', t: 'Cấp BLESSING để kích hoạt SA2 của Firefly mà không cần đầy máu; Phantom Threads còn đổi BLESSING thành ENRAGE và hồi máu (PDF nêu đích danh).' },
-    { lead: 'Buzzkill', back: ['Lucky Lure', 'Surgeon General'], p: 'Painwheel tr.46', t: 'Cấp REGEN để giữ HEALTH% cao hơn đối thủ, điều kiện của SA2 (PDF nêu đích danh).' }
-  ]);
-  TEAMS.push(...[
-    { f: 'Firefly', b1: ['Seraph Soldier'], b2: ['Head Hunter'], p: 'Painwheel tr.38' },
-    { f: 'Firefly', b1: ['Harlequin'], b2: ['Raw Nerv'], p: 'Painwheel tr.38' },
-    { f: 'Firefly', b1: ['Persona Assistant', 'Raining Champ'], b2: ['Inkling', 'Snake Charmer', 'X-Bot', 'Yellow One'], p: 'Painwheel tr.38' }
-  ]);
-  // ---- PDF Ms. Fortune (89 trang, 17 biến thể): hỗ trợ và đội hình PDF nêu đích danh ----
-  SUP.push(...[{"lead": "Claw & Order", "back": ["Sundae School"], "p": "Ms. Fortune tr.3", "t": "Sundae School kéo dài thời gian DEBUFF của cô (PDF nêu đích danh)."}, {"lead": "Claw & Order", "back": ["Sheltered", "Clue Chaser"], "p": "Ms. Fortune tr.3", "t": "Hai fighter này tăng Tỷ lệ chí mạng cho cô (PDF nêu đích danh)."}, {"lead": "Claw & Order", "back": ["Red Velvet"], "p": "Ms. Fortune tr.3", "t": "Red Velvet gây HEX, Claw & Order có thể đặt lại HEX vô hạn (PDF nêu đích danh)."}, {"lead": "Foot Soldier", "back": ["Rhythm Rider", "Evergreen Evil"], "p": "Ms. Fortune tr.17", "t": "Kéo dài thời gian BUFF, giúp SA2 của Foot Soldier tăng sát thương đều (PDF nêu đích danh)."}, {"lead": "Foot Soldier", "back": ["Stone Sentinel", "Lucky Lure", "Angel Maker", "Raining Champ", "Starlight Rose"], "p": "Ms. Fortune tr.17", "t": "Cấp nhiều BUFF để tăng sát thương ổn định từ SA2 của Foot Soldier (PDF nêu đích danh)."}, {"lead": "Furmidable", "back": ["Sketchy", "Surgeon General"], "p": "Ms. Fortune tr.27", "t": "Hỗ trợ cấp IMMUNITY cho Furmidable (PDF nêu đích danh)."}, {"lead": "Furmidable", "back": ["Inner Pieces", "Blitz & Glamour", "Noble Mogul"], "p": "Ms. Fortune tr.27", "t": "Ghép Inner Pieces với Blitz & Glamour hoặc Noble Mogul giúp cô có IMMUNITY timeless, rất khó cản (PDF nêu đích danh)."}, {"lead": "Furry Fury", "back": ["Graveyard Shift", "Surgeon General"], "p": "Ms. Fortune tr.32", "t": "Hai đồng đội này cấp hỗ trợ hồi phục cho Furry Fury (PDF nêu đích danh)."}, {"lead": "Hack n' Splash", "back": ["Regally Blonde"], "p": "Ms. Fortune tr.37", "t": "Regally Blonde đặt CRIPPLE timeless lên đối thủ nên làm đồng đội cho Hack n' Splash (PDF nêu đích danh)."}, {"lead": "Ms. Trial", "back": ["Pickle Baller"], "p": "Ms. Fortune tr.54", "t": "Pickle Baller cấp PRECISION khi ngồi dự bị, giúp Ms. Trial dễ dùng hơn (PDF nêu đích danh)."}, {"lead": "Just Kitten", "back": ["Octoplasm"], "p": "Ms. Fortune tr.60", "t": "Octoplasm hỗ trợ giúp Just Kitten mạnh hơn trong Prize Fight; nên chọn Marquee MLEM để liên tục kích hoạt HỒI PHỤC (PDF nêu đích danh)."}, {"lead": "Rogue Agent", "back": ["Pickle Baller"], "p": "Ms. Fortune tr.76", "t": "Rogue Agent có EVASION nên ghép rất tốt với Pickle Baller, tạo vòng lặp PRECISION và EVASION (PDF nêu đích danh)."}]);
-  TEAMS.push(...[{"f": "Claw & Order", "b1": ["Sheltered"], "b2": ["Clue Chaser"], "p": "Ms. Fortune tr.3"}, {"f": "Furmidable", "b1": ["Inner Pieces"], "b2": ["Blitz & Glamour", "Noble Mogul"], "p": "Ms. Fortune tr.27"}]);
-  // ===== PDF Cerebella (14): SUP = PDF nêu đích danh hỗ trợ; TEAMS = "Possible Team Combinations" (Armed Forces tr.51, Harlequin tr.57) =====
-  SUP.push(...[{"lead": "Crimson Cyclone", "back": ["Model Leader", "Dead of Winter"], "p": "Cerebella tr.2", "t": "Hai fighter cấp ARMOR đi cùng Crimson Cyclone (PDF nêu đích danh); lưu ý SA2 của Dead of Winter có thể xóa ARMOR để tránh DEBUFF nên nên bỏ cô khi gặp đội nhiều DEBUFF."}, {"lead": "Mekastar", "back": ["Starlight Rose", "Maid of Honor", "Seraph Soldier"], "p": "Cerebella tr.7", "t": "Starlight Rose và Maid of Honor tăng sát thương và độ sống sót của Mekastar (cô có BARRIER); ENRAGE từ Starlight Rose, Seraph Soldier giúp SA2 kích hoạt (PDF nêu đích danh)."}, {"lead": "Star-Spangled", "back": ["Starlight Rose", "Maid of Honor"], "p": "Cerebella tr.12", "t": "Starlight Rose và Maid of Honor tăng sát thương và độ sống sót của Star-Spangled; Starlight Rose còn cấp REGEN và ENRAGE từ băng ghế (PDF nêu đích danh)."}, {"lead": "Heavy Handed", "back": ["Seraph Soldier"], "p": "Cerebella tr.17", "t": "Seraph Soldier giúp cô hút máu nhiều hơn; ENRAGE chia giữa Seraph và SA của cô giúp dễ lấy UNFLINCHING lại (PDF nêu đích danh)."}, {"lead": "Bellarina", "back": ["Seraph Soldier", "Mad Malice", "Evergreen Evil"], "p": "Cerebella tr.23", "t": "Seraph Soldier, Mad Malice cấp ENRAGE vì ATK của cô tăng theo SA; Evergreen Evil kéo dài DEADEYE và EVASION (PDF nêu đích danh)."}, {"lead": "Scare Giver", "back": ["Rough Copy", "Martial Outlaw", "Sketchy"], "p": "Cerebella tr.28", "t": "Ba fighter cấp HASTE để khỏi cần đánh ngã đối thủ; Martial Outlaw còn thêm ARMOR BREAK và HEAVY BLEED (PDF nêu đích danh)."}, {"lead": "Gray Matter", "back": ["Shadow Puppet", "Raw Nerv"], "p": "Cerebella tr.74", "t": "Đội hình PDF gợi ý: Gray Matter + Shadow Puppet hoặc Raw Nerv."}, {"lead": "Rock Star", "back": ["Stone Sentinel"], "p": "Cerebella tr.61", "t": "Stone Sentinel cấp BARRIER đều từ băng ghế; Rock Star tận dụng BARRIER đang có (PDF nêu đích danh)."}, {"lead": "Starlight Rose", "back": ["Stone Sentinel"], "p": "Cerebella tr.61", "t": "Stone Sentinel cấp BARRIER đều từ băng ghế; Starlight Rose tận dụng BARRIER đang có (PDF nêu đích danh)."}]);
-  TEAMS.push(...[{"f": "Evergreen Evil", "b1": ["Fly Trap"], "b2": ["Armed Forces"], "p": "Cerebella tr.51"}, {"f": "Fly Trap", "b1": ["Armed Forces"], "b2": ["G.I. Jazz", "Immoral Fiber"], "p": "Cerebella tr.51"}, {"f": "Harlequin", "b1": ["Seraph Soldier"], "b2": ["Beast King", "Risky Ginger", "Inkling"], "p": "Cerebella tr.57"}, {"f": "Harlequin", "b1": ["Starlight Rose"], "b2": ["Snake Bite", "Overclocked", "X-Bot"], "p": "Cerebella tr.57"}]);
-  // ===== PDF Marie (16 biến thể, 86 trang): SUP = PDF nêu đích danh hỗ trợ; TEAMS = "Possible Team Combinations" (p: Marie tr.x) =====
-  SUP.push(...[{"lead": "Spell-Bent", "back": ["Starlight Rose", "Maid of Honor", "Noble Mogul"], "p": "Marie tr.25", "t": "Ba fighter hỗ trợ BARRIER này còn cộng thêm sát thương, bù ATK thấp của Spell-Bent (PDF nêu đích danh)."}, {"lead": "Moody Magus", "back": ["Surgeon General", "Sketchy", "Rock Star", "Starlight Rose", "Pickle Baller"], "p": "Marie tr.77", "t": "Hỗ trợ ở dự bị cấp BUFF để Moody Magus bắt đầu nạp meter sớm (PDF nêu đích danh)."}, {"lead": "Heartless", "back": ["Sketchy"], "p": "Marie tr.20", "t": "Sketchy đứng sau cấp thêm DEBUFF để Heartless đỡ tốn ô chiêu mở khóa SA1, dành ô cho sát thương (PDF nêu đích danh)."}, {"lead": "Phantom Wrangler", "back": ["Parasite Weave", "Freaky Friday", "Beast King"], "p": "Marie tr.60", "t": "Parasite Weave và Freaky Friday dùng Crit Rate và BLEED để hợp combo; Beast King dễ nhận nhiều DEBUFF và tăng sát thương (PDF nêu đích danh)."}, {"lead": "Octoplasm", "back": ["Angel Maker"], "p": "Marie tr.45", "t": "Hai fighter cùng hưởng lợi từ nhau, kích hoạt khi TAG IN và TAG OUT nên thành cặp rất nguy hiểm (PDF nêu đích danh)."}, {"lead": "Megalomaniac", "back": ["Model Leader"], "p": "Marie tr.12", "t": "Model Leader cấp ARMOR cho đồng đội (tính vào điều kiện SA2) và xóa DEBUFF nên HEX, CURSE ít hiệu quả hơn lên Megalomaniac."}, {"lead": "Overclocked", "back": ["Maid of Honor"], "p": "Marie tr.65", "t": "Có BARRIER từ Kỹ năng Đặc trưng nhưng thiếu hồi máu; Maid of Honor ở dự bị bù hồi phục (PDF nêu đích danh)."}, {"lead": "Snake Bite", "back": ["Maid of Honor"], "p": "Marie tr.65", "t": "Có BARRIER từ Kỹ năng Đặc trưng nhưng thiếu hồi máu; Maid of Honor ở dự bị bù hồi phục (PDF nêu đích danh)."}, {"lead": "Corrosive Agent", "back": ["Maid of Honor"], "p": "Marie tr.65", "t": "Có BARRIER từ Kỹ năng Đặc trưng nhưng thiếu hồi máu; Maid of Honor ở dự bị bù hồi phục (PDF nêu đích danh)."}, {"lead": "Dead Heat", "back": ["Mad Malice"], "p": "Marie tr.7", "t": "Fighter ATK thấp dùng Mad Malice để tăng sát thương hoặc khởi động Kỹ năng Đặc trưng (PDF nêu đích danh)."}, {"lead": "Megasonic", "back": ["Mad Malice"], "p": "Marie tr.7", "t": "Fighter ATK thấp dùng Mad Malice để tăng sát thương hoặc khởi động Kỹ năng Đặc trưng (PDF nêu đích danh)."}]);
-  TEAMS.push(...[{"f": "Mad Malice", "b1": ["Rogue Agent", "Claw & Order", "Moonstruck", "Psycommander", "Soul Crusher", "Fan Favorite", "Ms. Trial"], "b2": [], "p": "Marie tr.8"}, {"f": "Mad Malice", "b1": ["Locked In", "Summer Salt", "Risky Ginger", "Indomitable", "High Ruler", "Heavy Reign"], "b2": [], "p": "Marie tr.8"}, {"f": "Mad Malice", "b1": ["Evergreen Evil"], "b2": ["Neuromancer", "Tyrannical", "Persona Assistant", "Noble Mogul", "Dead Heat"], "p": "Marie tr.8"}, {"f": "Mad Malice", "b1": ["Hex Caliber", "Shear Force", "Blue Streak", "Class Cutter", "Windswept", "Wave Warrior"], "b2": [], "p": "Marie tr.8"}, {"f": "Mad Malice", "b1": ["Altar Ego", "Jawbreaker", "Doublicious", "Sea Witch", "Nunsense"], "b2": [], "p": "Marie tr.8"}, {"f": "Megalomaniac", "b1": ["Biting Cold"], "b2": ["G.I. Jazz", "Immoral Fiber", "Unholy Host"], "p": "Marie tr.13"}, {"f": "Megalomaniac", "b1": ["Dark Might", "Unholy Host"], "b2": ["Death Wish", "G.I. Jazz"], "p": "Marie tr.13"}, {"f": "Megalomaniac", "b1": ["Dark Might"], "b2": ["Biting Cold"], "p": "Marie tr.13"}, {"f": "Dark Horse", "b1": ["Shadow Puppet", "Class Cutter", "Moonstruck", "Unholy Host", "Neuromancer", "Très Chic", "Heartless"], "b2": [], "p": "Marie tr.41"}, {"f": "Octoplasm", "b1": ["Angel Maker", "Heavy Metal", "Silent Kill", "Wetwork", "Biting Cold", "Rage Appropriate"], "b2": [], "p": "Marie tr.46"}, {"f": "Octoplasm", "b1": ["Starlight Rose"], "b2": ["Glacial Ghoul", "Lapis Luxury", "Corrosive Agent", "Lethal Weapon"], "p": "Marie tr.46"}, {"f": "Octoplasm", "b1": ["Rhythm Rider"], "b2": ["Heavy Metal"], "p": "Marie tr.46"}, {"f": "Maid of Honor", "b1": ["Rose-Tinted"], "b2": ["Treble Maker", "Curl Scout", "Corrosive Agent", "Splitting Image"], "p": "Marie tr.66"}, {"f": "Maid of Honor", "b1": ["Noble Mogul"], "b2": ["Spell-Bent"], "p": "Marie tr.66"}, {"f": "Maid of Honor", "b1": ["Rose-Tinted"], "b2": ["Scarlet Viper"], "p": "Marie tr.66"}, {"f": "Snake Charmer", "b1": ["Thrill Shrieker", "Psycommander", "Grave Danger", "Sawed Apart", "Raw Nerv"], "b2": [], "p": "Marie tr.72"}, {"f": "Snake Charmer", "b1": ["Firefly", "Harlequin"], "b2": ["Risky Ginger"], "p": "Marie tr.72"}]);
-  // Cerebella, Ms. Fortune, Painwheel: chỉ xếp khi đã kiểm chứng bằng PDF, chưa kiểm chứng thì ẩn. Marie: hiện đủ 16 fighter (xem openMarie).
-  const STRICT_CHARS = ['Cerebella', 'Marie', 'Ms. Fortune', 'Painwheel'];
-  const inStrict = n => { const f = byName(n); return !!f && STRICT_CHARS.includes(f.char); };
-  const mentionedSet = new Set([].concat(SUP.map(g => g.lead), ...SUP.map(g => g.back), ...TEAMS.map(t => [t.f, ...t.b1, ...t.b2])));
-  const isStrict = n => inStrict(n) && !mentionedSet.has(n);   // chưa được PDF nhắc -> ẩn
-  const strictOk = n => inStrict(n) && mentionedSet.has(n);    // có nhắc -> hiện, không ghi chưa kiểm chứng
-  const openMarie = n => { const f = byName(n); return !!f && f.char === 'Marie' && !mentionedSet.has(n); };   // Marie: hiện đủ 16 fighter; con chưa có trong PDF nằm ở nhóm ⚠ không kiểm chứng
-  const tm3 = () => [st.lead, st.b1, st.b2].some(n => n && strictOk(n));   // 1 trong 3 con của đội là fighter (Cerebella/Marie/Ms. Fortune...) đã được PDF nhắc -> không tính là không xác thực
-  const teamsOf = l => TEAMS.filter(t => t.f === l);
-  const fmtTeam = t => [t.f, t.b1.join(' / '), t.b2.join(' / ')].filter(Boolean).join(' → ');
-  const supGroup = (l, b) => {
-    const g = SUP.find(x => x.lead === l && x.back.includes(b));
-    if (g) return g;
-    const t = teamsOf(l).find(x => x.b1.includes(b) || x.b2.includes(b));
-    if (t) return { p: t.p, t: 'Nằm trong đội hình PDF nêu đích danh: ' + fmtTeam(t) + '.' };
-    const t2 = TEAMS.find(x => { const a = slotOf(x, l), c = slotOf(x, b); return a >= 0 && c >= 0 && a !== c; });
-    return t2 ? { p: t2.p, t: 'Cùng đội hình PDF: ' + fmtTeam(t2) + '.' } : null;
-  };
-  const verOf = l => uniq([].concat(...SUP.filter(g => g.lead === l).map(g => g.back), ...TEAMS.filter(t => [t.f, ...t.b1, ...t.b2].includes(l)).map(t => [t.f, ...t.b1, ...t.b2].filter(n => n !== l)))).filter(byName);
-  const RANKR = { 'Công': 0, 'Thủ': 1, 'Hỗ trợ': 2 };
-  const rk = n => { const f = byName(n); return f && RANKR[f.role] !== undefined ? RANKR[f.role] : 1; };
-  const sortRole = arr => arr.filter(Boolean).map((n, i) => ({ n, i })).sort((a, b) => (rk(a.n) - rk(b.n)) || (a.i - b.i)).map(x => x.n);
-  const setTeam = (arr, anch) => { if (anch !== undefined) { anchor = anch; cycI = -1; } const a = sortRole(arr); st = { lead: a[0] || '', b1: a[1] || '', b2: a[2] || '' }; render(); };
-  const roleTag = n => { const f = byName(n); return f ? '<span class="tm-t" style="font-weight:800;color:' + (f.role === 'Công' ? '#fca5a5' : f.role === 'Hỗ trợ' ? '#93c5fd' : '#fde68a') + '">' + esc(f.role) + '</span>' : ''; };
-  const slotOf = (t, n) => t.f === n ? 0 : t.b1.includes(n) ? 1 : t.b2.includes(n) ? 2 : -1;
-  const perms = a => [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(p => p.map(i => a[i]));
-  const teamMatchAny = arr => TEAMS.find(t => t.b2.length && perms(arr).some(([x, y, z]) => t.f === x && t.b1.includes(y) && t.b2.includes(z)));
-  const cands = a => {
-    const out = [], seen = new Set();
-    const push = (x, y) => { if (!x || x === y || x === a || y === a) return; const k = [x, y].filter(Boolean).sort().join('|'); if (seen.has(k)) return; seen.add(k); out.push([x, y || '']); };
-    TEAMS.forEach(t => {
-      const i = slotOf(t, a); if (i < 0) return;
-      const o = [[t.f], t.b1, t.b2].filter((_, j) => j !== i);
-      const A = (o[0] || []).filter(n => n !== a), B = (o[1] || []).filter(n => n !== a);
-      if (!A.length && !B.length) return;
-      if (!B.length) A.forEach(x => push(x, '')); else if (!A.length) B.forEach(y => push(y, '')); else A.forEach(x => B.forEach(y => push(x, y)));
-    });
-    const v = verOf(a);
-    for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) push(v[i], v[j]);
-    const okc = ([x, y]) => byName(x) && (!y || byName(y)) && supGroup(a, x) && (!y || supGroup(a, y));
-    const good = ([x, y]) => rk(x) >= rk(a) && (!y || rk(y) >= rk(a)) ? 0 : 1;
-    return out.filter(okc).map((c, i) => ({ c, i })).sort((m, n) => (good(m.c) - good(n.c)) || (m.i - n.i)).map(m => m.c).slice(0, 40);
-  };
-  const teamMatch = (l, a, b) => teamsOf(l).find(t => (t.b1.includes(a) && t.b2.includes(b)) || (t.b1.includes(b) && t.b2.includes(a)));
-  const leadsWith = uniq(SUP.map(g => g.lead).concat(TEAMS.map(t => t.f))).filter(byName);
-  let st = { lead: '', b1: '', b2: '' };
-  let anchor = '', cycI = -1;
-  const chipImg = f => f && f.img ? `<img loading="lazy" decoding="async" src="${f.img}" alt="" style="width:36px;height:36px;border-radius:.5rem;object-fit:cover;flex:0 0 auto">` : '';
-  const allNames = () => uniq(fighters.map(f => f.name)).sort();
-  function opts(list, cur, exclude) {
-    return list.filter(n => !exclude.includes(n) || n === cur).map(n => `<option value="${esc(n)}"${n === cur ? ' selected' : ''}>${esc(n)}</option>`).join('');
-  }
-  const EL_VI = { fire: 'Lửa', water: 'Nước', air: 'Gió', dark: 'Tối', light: 'Sáng', neutral: 'Trung lập' };
-  function leadSelect() {
-    const ver = uniq(leadsWith).sort(), un = allNames().filter(n => !ver.includes(n) && (!inStrict(n) || openMarie(n)));
-    const pdfLd = allNames().filter(n => strictOk(n) && !ver.includes(n));   // Cerebella/Marie/Ms. Fortune... được PDF nhắc -> vẫn hiện, không ghi không kiểm chứng
-    return `<select id="tmLead"><option value="">— chọn fighter —</option><optgroup label="✅ Có dữ liệu PDF (${ver.length})">${opts(ver, st.lead, [])}</optgroup>${pdfLd.length ? `<optgroup label="📄 Có trong PDF (${pdfLd.length})">${opts(pdfLd, st.lead, [])}</optgroup>` : ''}<optgroup label="⚠ Không kiểm chứng (${un.length})">${opts(un, st.lead, [])}</optgroup></select>`;
-  }
-  function backSelect(id, cur, other) {
-    const v = verOf(st.lead), ex = [st.lead, other];
-    const pdfBk = allNames().filter(n => strictOk(n) && !v.includes(n) && !ex.includes(n));
-    const un = allNames().filter(n => !v.includes(n) && !ex.includes(n) && (!inStrict(n) || openMarie(n)));
-    return `<select id="${id}"><option value="">— chọn —</option><optgroup label="✅ PDF nêu hỗ trợ (${v.length})">${opts(v, cur, ex)}</optgroup>${pdfBk.length ? `<optgroup label="📄 Có trong PDF (${pdfBk.length})">${opts(pdfBk, cur, ex)}</optgroup>` : ''}<optgroup label="⚠ Không kiểm chứng (${un.length})">${opts(un, cur, [])}</optgroup></select>`;
-  }
-  function slotInfo(b) {
-    if (!b) return '';
-    const f = byName(b), g = supGroup(st.lead, b);
-    if (g) return `<div class="tm-ok" style="margin-top:.4rem"><div class="tm-t" style="color:#6ee7b7;font-weight:800">${/^Ứng dụng/.test(g.p) ? '💡 GỢI Ý TỪ ỨNG DỤNG' : '✅ KHẮC CỨNG'} · hỗ trợ ${esc(st.lead)} (${/^Ứng dụng/.test(g.p) ? '' : 'PDF '}${esc(g.p)})</div><div class="tm-t" style="color:#cbd5e1">${esc(g.t)}</div></div>`;
-    const info = f ? `${esc(f.char)} · ${esc(f.role)} · hệ ${esc(EL_VI[f.element] || f.element)}. ` : '';
-    if (strictOk(b)) return `<div class="tm-ok" style="margin-top:.4rem"><div class="tm-t" style="color:#cbd5e1">📄 ${esc(b)} có trong PDF. ${info}</div></div>`;
-    if (tm3()) return `<div class="tm-ok" style="margin-top:.4rem"><div class="tm-t" style="color:#cbd5e1">📄 Đội có fighter được PDF nhắc. ${info}</div></div>`;
-    return `<div class="tm-warn" style="margin-top:.4rem"><div class="tm-t" style="color:#fbbf24;font-weight:800">⚠ KHÔNG KIỂM CHỨNG · PDF chưa nêu ${esc(b)} hỗ trợ ${esc(st.lead)}</div><div class="tm-t" style="color:#cbd5e1">${info}Chưa có nguồn PDF xác nhận, tự cân nhắc.</div></div>`;
-  }
-  function render() {
-    const lead = st.lead, v = lead ? verOf(lead) : [];
-    const lf = lead ? byName(lead) : null;
-    const backs = [st.b1, st.b2].filter(Boolean);
-    const okN = backs.filter(b => supGroup(lead, b) || strictOk(b)).length;
-    const tm = lead && backs.length === 2 ? teamMatchAny([lead, st.b1, st.b2]) : null;
-    const CL = lead ? cands(lead) : [], CN = CL.length;
-    const ord = [lead, st.b1, st.b2].filter(Boolean);
-    const badOrder = ord.length >= 2 && ord.join('|') !== sortRole(ord).join('|');
-    let verdict = badOrder ? `<div class="tm-warn"><b style="color:#fbbf24">⚠ Sai thứ tự:</b> phải xếp Công lên trước, Thủ rồi Hỗ trợ ở sau. <button type="button" class="tm-btn" id="tmSort" style="margin-left:.4rem">Tự xếp lại</button></div>` : '';
-    if (tm) verdict += `<div class="tm-ok"><b style="color:#6ee7b7">✅ Đúng đội hình PDF nêu đích danh</b> (${esc(tm.p)}): ${esc(fmtTeam(tm))}.</div>`;
-    else if (lead && backs.length === 2 && tm3() && okN < 2) verdict += `<div class="tm-ok"><b style="color:#6ee7b7">📄 Đội có fighter được PDF nhắc</b> nên không tính là không xác thực.</div>`;
-    else if (lead && backs.length === 2) {
-      verdict += okN === 2 ? `<div class="tm-ok"><b style="color:#6ee7b7">✅ Đã kiểm chứng từng con:</b> cả 2 con sau đều được PDF nêu là hỗ trợ ${esc(lead)} (chưa phải một đội hình PDF liệt kê sẵn).</div>`
-        : okN === 1 ? `<div class="tm-warn"><b style="color:#fbbf24">⚠ Một nửa kiểm chứng:</b> chỉ 1/2 con sau được PDF nêu là hỗ trợ ${esc(lead)}; con còn lại KHÔNG KIỂM CHỨNG.</div>`
-        : `<div class="tm-warn"><b style="color:#fbbf24">⚠ KHÔNG KIỂM CHỨNG:</b> PDF chưa nêu hai con này hỗ trợ ${esc(lead)}. Đội hình chỉ để tham khảo.</div>`;
-    }
-    if (lead && !leadsWith.includes(lead) && !tm) {   // đã khớp đội hình PDF thì không báo thiếu dữ liệu
-      if (strictOk(lead) || SUP.some(g => g.back.includes(lead)) || TEAMS.some(t => slotOf(t, lead) >= 0)) {   // lead có xuất hiện trong PDF (kể cả chỉ ở vai đứng sau)
-        const m = [].concat(SUP.filter(g => g.back.includes(lead)).map(g => `hỗ trợ ${g.lead} (${/^Ứng dụng/.test(g.p) ? '' : 'PDF '}${g.p})`), TEAMS.filter(t => slotOf(t, lead) >= 0).map(t => `trong đội hình ${fmtTeam(t)} (${/^Ứng dụng/.test(t.p) ? '' : 'PDF '}${t.p})`));
-        verdict = `<div class="tm-ok"><b style="color:#6ee7b7">📄 ${esc(lead)} có trong PDF:</b> ${esc(m.slice(0, 3).join('; '))}. PDF chưa liệt kê riêng đồng đội đứng sau cho ${esc(lead)}.</div>` + verdict;
-      } else if (!tm3()) verdict = `<div class="tm-warn"><b style="color:#fbbf24">⚠ KHÔNG KIỂM CHỨNG:</b> PDF chưa có dữ liệu đồng đội nào cho ${esc(lead)}, mọi lựa chọn bên dưới đều chưa được kiểm chứng.</div>` + verdict;
-    }
-    const tl = lead ? teamsOf(lead) : [];
-    const teamsHtml = tl.length ? `<div class="tm-t">Đội hình gợi ý (PDF nêu đích danh hoặc phần Ứng dụng) — bấm để áp dụng:</div>` + tl.map(t => `<div class="tm-chip" style="display:flex;white-space:normal;border-radius:.6rem" data-team="${TEAMS.indexOf(t)}">✅ ${esc(fmtTeam(t))} <span style="opacity:.7;font-weight:600">· ${esc(t.p)}</span></div>`).join('') : '';
-    $('tmBody').innerHTML =
-      `<div class="tm-slot front"><div class="tm-lbl">🥇 CON ĐỨNG TRƯỚC (ưu tiên Công) ${roleTag(lead)}</div><div style="display:flex;gap:.5rem;align-items:center">${chipImg(lf)}${leadSelect()}</div></div>` +
-      (lead ? `<div class="tm-slot"><div class="tm-lbl">🛡 ĐỨNG SAU 1 (Thủ / Hỗ trợ) ${roleTag(st.b1)}</div><div style="display:flex;gap:.5rem;align-items:center">${chipImg(byName(st.b1))}${backSelect('tmB1', st.b1, st.b2)}</div>${slotInfo(st.b1)}</div>
-      <div class="tm-slot"><div class="tm-lbl">🛡 ĐỨNG SAU 2 (Thủ / Hỗ trợ) ${roleTag(st.b2)}</div><div style="display:flex;gap:.5rem;align-items:center">${chipImg(byName(st.b2))}${backSelect('tmB2', st.b2, st.b1)}</div>${slotInfo(st.b2)}</div>` : '') +
-      verdict +
-      (CN > 1 ? `<button type="button" class="tm-btn" id="tmCycle" style="background:#047857;width:100%">🔄 Tìm hỗ trợ khác (${Math.max(cycI + 1, 0)}/${CN})</button>` : '') +
-      `<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="tm-btn" id="tmSuggest">Gợi ý từ PDF</button><button type="button" class="tm-btn g" id="tmReset">Xóa đội hình</button></div>`;
-    $('tmCount').textContent = `${leadsWith.length}/${fighters.length} tướng có gợi ý · ${TEAMS.length} đội hình`;
-    if ($('tmSort')) $('tmSort').onclick = () => setTeam(ord);
-    if ($('tmCycle')) $('tmCycle').onclick = () => { cycI = (cycI + 1) % CN; const c = sortRole([CL[cycI][0], CL[cycI][1]]); st.b1 = c[0] || ''; st.b2 = c[1] || ''; render(); };
-    $('tmLead').onchange = e => { st = { lead: e.target.value, b1: '', b2: '' }; anchor = e.target.value; cycI = -1; render(); };
-    if ($('tmB1')) $('tmB1').onchange = e => { st.b1 = e.target.value; render(); };
-    if ($('tmB2')) $('tmB2').onchange = e => { st.b2 = e.target.value; render(); };
-    $('tmSuggest').onclick = () => {
-      const t = TEAMS[Math.floor(Math.random() * TEAMS.length)];
-      const pk = a => a[Math.floor(Math.random() * a.length)] || '';
-      setTeam([t.f, pk(t.b1), pk(t.b2)], t.f);
-    };
-    $('tmReset').onclick = () => { st = { lead: '', b1: '', b2: '' }; render(); };
-  }
-  render();
-})();
-</script>
 <script id="sgd-script">
 (function () {
   const $ = id => document.getElementById(id);
@@ -3746,7 +3368,7 @@ return '<details class="wk-sec sx-box" open><summary>Tổng quan '+E(n)+'</summa
     const m = new Map();
     list().forEach(f => { if (!m.has(f.char)) m.set(f.char, []); m.get(f.char).push(f); });
     return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'vi')).map(([name, arr]) => ({
-      name, arr, cover: (arr.find(f => f.rarity === 'diamond' && f.img) || arr.find(f => f.img) || {}).img
+      name, arr, cover: (arr.find(f => f.rarity === 'bronze' && f.img) || arr.find(f => f.rarity === 'silver' && f.img) || arr.find(f => f.rarity === 'gold' && f.img) || arr.find(f => f.rarity === 'diamond' && f.img) || arr.find(f => f.img) || {}).img
     }));
   }
 
@@ -5611,10 +5233,12 @@ return '<details class="wk-sec sx-box" open><summary>Tổng quan '+E(n)+'</summa
       : `<div class="wk-sa-r"><b>SA</b><div>${esc(P.sa[0])}</div></div>`;
     const sa = `<div class="wk-sa"><div class="wk-sa-t">${P.name ? esc(P.name) : 'NỘI TẠI'}<small>NỘI TẠI</small></div>${saRows}</div>`;
     const GA = f.gal;
+    const mxA = X.atk || (B && [B[0], B[1]]), mxH = X.hp || (B && [B[2], B[3]]);
+    const GM = (mxA && mxH && mxA[1] != null && mxH[1] != null) ? [mxA[1], mxH[1]] : (window.SG_MAX||{})[f.name];
     const gaAb = (k, lab, a) => { if (!a) return ''; const body = a[1].map(t => `<div class="gal-d">${esc(t)}</div>`).join(''); return `<details class="gal-ab gal-${k}"><summary><span class="gal-tag">${k.toUpperCase()}</span><b>${esc(a[0])}</b><small>${lab}</small></summary>${body}</details>`; };
     const galBox = GA ? `<details class="gal-box nocol" open><summary class="gal-hd" tabindex="-1">THÔNG TIN GỐC</summary>`
       + (GA.q ? `<q class="gal-q">${esc(GA.q)}</q>` : '')
-      + ((window.SG_MAX||{})[f.name] ? `<div class="gal-stats gal-max"><span><i>⚔️ TẤN CÔNG tối đa</i><b>${wkFmt(SG_MAX[f.name][0])}</b></span><span><i>❤️ MÁU tối đa</i><b>${wkFmt(SG_MAX[f.name][1])}</b></span><span><i>FS</i><b>${wkFmt(GA.s[2])}</b></span></div>` : '') + `<div class="gal-stats"><span><i>ATK cấp 1</i><b>${wkFmt(GA.s[0])}</b></span><span><i>HP cấp 1</i><b>${wkFmt(GA.s[1])}</b></span><span><i>FS cấp 1</i><b>${wkFmt(GA.s[2])}</b></span></div>`
+      + (GM ? `<div class="gal-stats gal-max"><span><i>⚔️ TẤN CÔNG tối đa</i><b>${wkFmt(GM[0])}</b></span><span><i>❤️ MÁU tối đa</i><b>${wkFmt(GM[1])}</b></span><span><i>FS</i><b>${wkFmt(GA.s[2])}</b></span></div>` : '') + `<div class="gal-stats"><span><i>ATK cấp 1</i><b>${wkFmt(GA.s[0])}</b></span><span><i>HP cấp 1</i><b>${wkFmt(GA.s[1])}</b></span><span><i>FS cấp 1</i><b>${wkFmt(GA.s[2])}</b></span></div>`
       + gaAb('ca', 'Nội tại nhân vật', GA.ca) + gaAb('ma', 'Nội tại Marquee', GA.ma) + gaAb('pa', 'Nội tại Prestige', GA.pa)
       + `</details>` : '';
     let sheetBox = (window.wkSheetBox ? window.wkSheetBox(f.name) : '');
@@ -5874,8 +5498,8 @@ html body::before{transform:translateZ(0);will-change:transform;backface-visibil
 </style>
 <script id="sg-fold-js">
 (function(){
-  var IDS=['wikiSection','elemSection','teamSection','quizSection','modSection','catalystSection'];
-  var DEF={teamSection:1,quizSection:1,modSection:1,catalystSection:1};
+  var IDS=['wikiSection','quizSection','modSection','catalystSection'];
+  var DEF={quizSection:1,modSection:1,catalystSection:1};
   var KEY='sgFold1',saved={};
   try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
@@ -5891,9 +5515,9 @@ html body::before{transform:translateZ(0);will-change:transform;backface-visibil
     h.addEventListener('click',function(e){if(e.target.closest('button,a,input,select,textarea'))return;tog();});
     h.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===h){e.preventDefault();tog();}});
   });
-  var MAP={sgGoWiki:'wikiSection',sgGoTeam:'teamSection',sgGoQuiz:'quizSection',sgGoMod:'modSection',sgGoCat:'catalystSection'};
+  var MAP={sgGoWiki:'wikiSection',sgGoQuiz:'quizSection',sgGoMod:'modSection',sgGoCat:'catalystSection'};
   document.addEventListener('click',function(e){
-    var b=e.target.closest('#sgGoWiki,#sgGoTeam,#sgGoQuiz,#sgGoMod,#sgGoCat');
+    var b=e.target.closest('#sgGoWiki,#sgGoQuiz,#sgGoMod,#sgGoCat');
     if(b){openSec(MAP[b.id]);return;}
     var li=e.target.closest('li[data-t]');
     if(li){var t=li.getAttribute('data-t');if(t&&t.charAt(0)==='#')openSec(t.slice(1));}
